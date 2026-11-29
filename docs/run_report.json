@@ -1,0 +1,90 @@
+{
+  "timings_s": {
+    "frames": 284.0,
+    "poses": 2174,
+    "train": 1657.5,
+    "clean": 1.2,
+    "config": 5.1,
+    "floaters": 20.1,
+    "navgrid": 23.6,
+    "pack": 2.7
+  },
+  "params": {
+    "clips": 1,
+    "frames_target": 850,
+    "frame_width": 1600,
+    "features": "sift",
+    "matcher": "sequential",
+    "mapper": "global_mapper",
+    "focal_prior_px": 1160.0,
+    "train_steps": 30000,
+    "max_splats": 2000000,
+    "sh_degree": 0,
+    "heldout_every": 20,
+    "floater_removal": true,
+    "web_splats": 1400000,
+    "doors_masked": true
+  },
+  "pose_timing_note": "features 23 s, matching 1118 s, global mapping 760 s (another solver was running at the same time), repair 263 s, colours and undistortion about 10 s",
+  "frames": 850,
+  "registered": 673,
+  "registered_pct": 79.2,
+  "heldout_quality": {
+    "heldout_frames": 34,
+    "frames_with_excluded_pixels": 8,
+    "psnr_db_mean": 29.15,
+    "psnr_db_median": 29.77,
+    "psnr_db_min": 11.7,
+    "ssim_mean": 0.937
+  },
+  "nav": {
+    "cells": [
+      147,
+      151
+    ],
+    "res_m": 0.05,
+    "extent_m": [
+      7.35,
+      7.55
+    ],
+    "slice_threshold": 0.04,
+    "threshold_calibration": {
+      "tpr": 0.661,
+      "fpr": 0.119,
+      "method": "youden"
+    },
+    "slices": 15,
+    "free_pct": 40.4,
+    "occupied_pct": 45.38,
+    "unknown_pct": 14.21,
+    "navigable_m2": 11.88,
+    "components": 3,
+    "walked_cells_flagged_occupied_pct": 0.0,
+    "walked_cells_navigable_pct": 100.0,
+    "floor_observed_pct_of_navigable": 30.65,
+    "proposed_zones": 3
+  },
+  "gate_passed": false,
+  "total_s": 4168.2,
+  "pose_repair": {
+    "cameras_in": 786,
+    "first_pass": {
+      "weak_or_isolated": 47,
+      "raised": 58
+    },
+    "removed_first_pass": 105,
+    "cameras_after_reregistration": 705,
+    "second_pass": {
+      "weak_or_isolated": 32,
+      "raised": 0
+    },
+    "cameras_out": 673,
+    "points_out": 225113
+  },
+  "scale": {
+    "basis": "floor tile grout lines 0.600 m apart; the tile size was measured against the two 1.000 m tape marks (video frame 840: grout lines meet at 89.5 degrees, square tiles, 0.600 m with the tapes 1.000 m apart edge to edge)",
+    "metres_per_unit": 0.61057,
+    "spread_pct": 6.35,
+    "applied_factor": 1.15023
+  }
+}

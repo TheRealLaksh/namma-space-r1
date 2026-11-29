@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+data/
+tools/
+node_modules/
+deploy/
+*.ply
+*.mov
+*.mp4
+

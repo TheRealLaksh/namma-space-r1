@@ -1,0 +1,27 @@
+{
+  "cells": [
+    147,
+    151
+  ],
+  "res_m": 0.05,
+  "extent_m": [
+    7.35,
+    7.55
+  ],
+  "slice_threshold": 0.04,
+  "threshold_calibration": {
+    "tpr": 0.661,
+    "fpr": 0.119,
+    "method": "youden"
+  },
+  "slices": 15,
+  "free_pct": 40.4,
+  "occupied_pct": 45.38,
+  "unknown_pct": 14.21,
+  "navigable_m2": 11.88,
+  "components": 3,
+  "walked_cells_flagged_occupied_pct": 0.0,
+  "walked_cells_navigable_pct": 100.0,
+  "floor_observed_pct_of_navigable": 30.65,
+  "proposed_zones": 3
+}

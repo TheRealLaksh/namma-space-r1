@@ -1,0 +1,10 @@
+{
+  "basis": "floor tile grout lines 0.600 m apart; the tile size was measured against the two 1.000 m tape marks (video frame 840: grout lines meet at 89.5 degrees, square tiles, 0.600 m with the tapes 1.000 m apart edge to edge)",
+  "pairs": [
+    { "frame": "frame_00360.jpg", "a": [398, 860.5], "b": [1100, 854.5], "metres": 1.8, "what": "three tiles along one grout line in the hall" },
+    { "frame": "frame_00360.jpg", "a": [398, 860.5], "b": [873, 856], "metres": 1.2, "what": "two tiles, left" },
+    { "frame": "frame_00360.jpg", "a": [634, 858], "b": [1100, 854.5], "metres": 1.2, "what": "two tiles, right" },
+    { "frame": "frame_00680.jpg", "a": [1260, 653.3], "b": [1513.3, 657.3], "metres": 0.6, "what": "one tile seen through the room door" },
+    { "frame": "frame_00680.jpg", "a": [1260, 653.3], "b": [1347.7, 789.3], "metres": 0.6, "what": "the same tile, other side" }
+  ]
+}

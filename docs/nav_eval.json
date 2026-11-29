@@ -1,0 +1,36 @@
+{
+  "venue": "Student suite: hall with kitchen counter and two rooms (team Claudus capture, 29 November 2026)",
+  "grid": {
+    "cells": [
+      147,
+      151
+    ],
+    "res_m": 0.05,
+    "agentRadius_m": 0.25,
+    "navigable_m2": 11.88
+  },
+  "places": {
+    "total": 24,
+    "withWalkableApproach": 24,
+    "zones": 3,
+    "approachDistance_m_max": 1.99
+  },
+  "routes": {
+    "pairsTried": 552,
+    "found": 552,
+    "successRate": 1,
+    "unreachable": [],
+    "samplesOutsideWalkableArea": 0,
+    "minClearance_m": 0.05,
+    "detourFactor_median": 1.028,
+    "detourFactor_p95": 2.24,
+    "planTime_ms_median": 0.41,
+    "planTime_ms_p95": 0.89
+  },
+  "humanAgreement": {
+    "segmentsTried": 64,
+    "planned": 64,
+    "meanDistanceToWalkedPath_m_median": 0.061,
+    "lengthRatio_median": 0.877
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1116">
+<title>Namma Space Viewer</title>
+<meta name="description" content="Walk through a 3D space rebuilt from a phone video. Search a place, then follow the path that goes around the furniture. WASD and mouse, no install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Cpath d='M8 23V9l8 10V9m8 14V9' stroke='%23ff7a3d' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icons drawn on a 256 grid with round 16-unit strokes, in the style of Phosphor Icons (MIT, phosphoricons.com). -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 256 256"><circle cx="112" cy="112" r="76"/><path d="M166 166l58 58"/></symbol>
+  <symbol id="i-close" viewBox="0 0 256 256"><path d="M64 64l128 128M192 64L64 192"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 256 256"><circle cx="150" cy="46" r="22"/><path d="M64 128l40-40 40-4 28 44 44 12M144 84l-32 76 44 36 8 44M112 160l-20 40-44 28"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 256 256"><path d="M96 232l16-80-56-24 104-104-16 80 56 24z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 256 256"><rect x="56" y="56" width="144" height="144" rx="16"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 256 256"><path d="M128 216V40M56 112l72-72 72 72"/></symbol>
+  <symbol id="i-turn-left" viewBox="0 0 256 256"><path d="M80 48L32 96l48 48M32 96h128a48 48 0 0 1 48 48v72"/></symbol>
+  <symbol id="i-turn-right" viewBox="0 0 256 256"><path d="M176 48l48 48-48 48M224 96H96a48 48 0 0 0-48 48v72"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256"><path d="M128 232s-76-62-76-128a76 76 0 0 1 152 0c0 66-76 128-76 128z"/><circle cx="128" cy="104" r="28"/></symbol>
+  <symbol id="i-help" viewBox="0 0 256 256"><circle cx="128" cy="128" r="96"/><path d="M100 100a28 28 0 1 1 40 25c-8 4-12 10-12 19"/><path d="M128 180h.5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 256 256"><path d="M160 48h48v48M208 48l-56 56M96 208H48v-48M48 208l56-56"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 256 256"><path d="M152 56v48h48M152 104l56-56M104 200v-48H56M104 152l-56 56"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 256 256"><path d="M128 40l96 168H32zM128 104v44M128 178h.5"/></symbol>
+</svg>
+
+<div id="splash" class="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="splash-card">
+    <svg class="icon splash-warning" aria-hidden="true"><use href="#i-warning"/></svg>
+    <h1 id="splash-title">Namma Space</h1>
+    <p class="lead">A walkable 3D scan of a real space. Search a place, then follow the way there.</p>
+    <p id="msg" role="status">Loading the 3D scene…</p>
+    <div id="bar" class="bar unknown" role="progressbar" aria-label="Loading the 3D scene" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p id="load-detail" class="small"></p>
+    <button id="go" type="button" class="btn primary large" disabled>Enter</button>
+    <button id="retry" type="button" class="btn primary large" hidden>Try again</button>
+  </div>
+</div>
+
+<div id="cross" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<div id="search" class="panel search" role="search">
+  <div class="field">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search places" placeholder="Search places and things…" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <kbd class="field-key" aria-hidden="true">/</kbd>
+    <button id="qclear" type="button" class="icon-btn" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="results-panel" class="results-panel" hidden>
+    <div id="results-head" class="eyebrow" aria-live="polite"></div>
+    <ul id="results" role="listbox" aria-label="Places"></ul>
+    <div class="results-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> show the way</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button id="help-open" type="button" class="panel icon-btn" aria-label="Controls help" title="Controls (?)"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+</div>
+<div id="stats" class="panel stats" hidden></div>
+
+<aside id="route" class="panel sheet route" hidden aria-labelledby="route-name">
+  <div class="route-progress" aria-hidden="true"><i id="route-bar"></i></div>
+  <div class="sheet-head">
+    <div class="sheet-title">
+      <div id="route-room" class="eyebrow"></div>
+      <h2 id="route-name"></h2>
+    </div>
+    <button id="route-close" type="button" class="icon-btn" aria-label="Cancel route" title="Cancel route"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p class="route-stats"><b id="route-dist"></b> <span id="route-time"></span></p>
+  <ol id="route-steps" class="route-steps" aria-label="Directions"></ol>
+  <div class="actions">
+    <button id="route-guide" type="button" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-walk"/></svg><span>Guide me</span></button>
+    <button id="route-jump" type="button" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-jump"/></svg><span>Jump there</span></button>
+  </div>
+  <p class="route-tip small">Or walk it yourself, the line follows you.</p>
+</aside>
+
+<div id="card" class="panel sheet card" hidden role="status">
+  <div id="card-eyebrow" class="eyebrow"></div>
+  <h2 id="card-name"></h2>
+  <p id="card-desc"></p>
+  <div class="actions">
+    <button id="card-go" type="button" class="btn primary">Take me there</button>
+    <button id="card-search" type="button" class="btn primary">Search another place</button>
+    <button id="card-close" type="button" class="btn">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="panel" role="status" aria-live="polite"></div>
+
+<section id="map" class="panel map" aria-label="Map">
+  <div class="map-head">
+    <span class="map-here"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="room" aria-live="polite"></span></span>
+    <button id="map-size" type="button" class="icon-btn" aria-label="Larger map" aria-pressed="false" title="Larger map"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+  </div>
+  <canvas id="minimap" role="img" aria-label="Map of the space showing where you are and which way you look. Click a spot to travel there."></canvas>
+</section>
+
+<div id="hud" class="panel hud">
+  <span class="when-free"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span>
+  <span class="when-free">Click the view to look around</span>
+  <span class="when-locked"><kbd>Esc</kbd> frees the mouse</span>
+  <span><kbd>/</kbd> search</span>
+  <span><kbd>?</kbd> controls</span>
+</div>
+
+<dialog id="help" class="help" aria-labelledby="help-title">
+  <h2 id="help-title">Getting around</h2>
+  <dl class="keys for-mouse">
+    <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk (up and down arrows too; left and right turn). Hold <kbd>Shift</kbd> to go faster.</dd></div>
+    <div><dt>Mouse</dt><dd>Drag the view to look, or click it to capture the mouse. <kbd>Esc</kbd> frees it.</dd></div>
+    <div><dt><kbd>/</kbd></dt><dd>Search a place, then choose Guide me or Jump there.</dd></div>
+    <div><dt>Map</dt><dd>Click it to travel. <kbd>M</kbd> hides it.</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Name what you are looking at.</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Show the walkable floor.</dd></div>
+  </dl>
+  <dl class="keys for-touch">
+    <div><dt>Left half</dt><dd>Drag to walk.</dd></div>
+    <div><dt>Right half</dt><dd>Drag to look around.</dd></div>
+    <div><dt>Search</dt><dd>Pick a place, then Guide me or Jump there.</dd></div>
+    <div><dt>Map</dt><dd>Tap it to travel.</dd></div>
+  </dl>
+  <button id="help-close" type="button" class="btn primary large" autofocus>Start exploring</button>
+</dialog>
+
+<aside id="tagger" class="panel tagger" hidden aria-labelledby="tag-title">
+  <h2 id="tag-title" class="tag-title">Tag places <span class="small">(edit mode)</span></h2>
+  <p class="small" id="tag-help">Aim at a surface and press <kbd>E</kbd> or click to drop a place. Then name it.</p>
+  <label>Name<input id="tag-name" type="text" placeholder="Study desk…" autocomplete="off"></label>
+  <label>Category<select id="tag-cat"></select></label>
+  <label>Also called<input id="tag-alias" type="text" placeholder="table, workstation…" autocomplete="off"></label>
+  <div class="actions"><button id="tag-save" type="button" class="btn primary">Save place</button><button id="tag-zone" type="button" class="btn">Draw zone on map</button></div>
+  <div class="actions"><button id="tag-export" type="button" class="btn">Download pois.json</button><button id="tag-close" type="button" class="btn">Done</button></div>
+  <ul id="tag-list" class="tag-list"></ul>
+</aside>
+
+<div id="cal" class="panel cal" hidden>
+  <label>Rot X<input id="rx" type="range" min="-180" max="180" step="1"><span></span></label>
+  <label>Rot Y<input id="ry" type="range" min="-180" max="180" step="1"><span></span></label>
+  <label>Rot Z<input id="rz" type="range" min="-180" max="180" step="1"><span></span></label>
+  <label>Scale<input id="sc" type="range" min="0.2" max="6" step="0.05"><span></span></label>
+  <label>Eye Y<input id="ey" type="range" min="-6" max="6" step="0.05"><span></span></label>
+  <label>Speed<input id="sp" type="range" min="0.3" max="4" step="0.05"><span></span></label>
+  <button id="copy" type="button" class="btn">Copy config.json</button>
+  <hr>
+  <div id="measure-out" class="small"></div>
+  <label>Real m<input id="real" type="number" step="0.001" min="0" inputmode="decimal" placeholder="1.000"><span></span></label>
+  <button id="apply-scale" type="button" class="btn">Copy scale factor</button>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/postprocessing/Pass.js": "./vendor/Pass.js",
+  "@sparkjsdev/spark": "./vendor/spark.module.js"
+} }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

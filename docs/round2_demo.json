@@ -1,0 +1,52 @@
+{
+  "note": "Which places the Round 2 demo video uses. Every id must exist in viewer/assets/pois.json.",
+  "synonymQuery": "closet",
+  "typoQuery": "guitr",
+  "routeTo": "guitar",
+  "secondRouteTo": "bed",
+  "nameTagClick": "chair",
+  "tagName": "Hall sockets",
+  "tagAlias": "plug, charging point",
+  "walk": [
+    [
+      0.55,
+      -1.85
+    ],
+    [
+      1.1,
+      -2.35
+    ],
+    [
+      1.05,
+      -3.35
+    ],
+    [
+      0.55,
+      -4.35
+    ],
+    [
+      1.0,
+      -3.2
+    ],
+    [
+      1.15,
+      -2.2
+    ],
+    [
+      2.25,
+      -1.95
+    ],
+    [
+      2.55,
+      -2.6
+    ],
+    [
+      2.75,
+      -3.35
+    ],
+    [
+      3.05,
+      -4.2
+    ]
+  ]
+}

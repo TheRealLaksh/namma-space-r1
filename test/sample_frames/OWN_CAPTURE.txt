@@ -1,0 +1,2 @@
+These 36 consecutive frames come from team Claudus's own capture of their own space (29 November 2026),
+cut from raw_capture/R01_FullWalkthrough.mp4 by pipeline/extract_frames.py. Used by test/run_test.py.

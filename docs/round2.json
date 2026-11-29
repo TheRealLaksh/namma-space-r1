@@ -1,0 +1,111 @@
+{
+  "team_id": "TM-60628EED289",
+  "viewer_url": "https://namma-space-claudus.pages.dev",
+  "repo_url": "https://github.com/TheRealLaksh/namma-space-r1",
+  "repo_branch": "round-2",
+  "repo_commit": "",
+  "note": "limitations and what_failed describe this capture; repo_commit is filled with the public commit that matches the live app and the video.",
+  "limitations": [
+    "Close-ups of plain wooden doors and bare floor tiles could not be placed by structure-from-motion, so those surfaces are softer than the walls.",
+    "The tape marks appear only in frames that could not be placed, so the scale comes from the floor tiles they were used to size; single tiles measured elsewhere in the model differ by about 4 percent on average (up to 8 percent).",
+    "The tube lights, the bright window curtains and the glossy floor reflect light that Gaussian splats reproduce only approximately.",
+    "One floor only: stairs and ramps are not handled by the navigation grid."
+  ],
+  "what_failed": [
+    "Without a focal length COLMAP assumed a 45 degree lens and put one room at the wrong scale; giving the phone's focal length (1160 px) fixed it.",
+    "About 60 frames looking straight down at the plain floor were solved a metre too high; our repair step removes them and registers them again.",
+    "The room doors stood shut in the first shots and open later, which trained into half-transparent panels. Masking the shut door in the earlier frames made the doorways clearer, though they are still the softest part of the model.",
+    "Counting points picked the band of newspapers as the floor; the floor is now the lowest layer that covers a wide area.",
+    "Levelling from the camera direction or floor patches was off by about 3 degrees; the vertical now comes from the wall planes."
+  ],
+  "components": [
+    {
+      "name": "COLMAP / pycolmap",
+      "version": "4.2.1",
+      "licence": "BSD-3-Clause",
+      "commercial": "Yes",
+      "use": "camera poses (structure from motion)",
+      "url": "https://github.com/colmap/colmap"
+    },
+    {
+      "name": "Brush",
+      "version": "0.3.0",
+      "licence": "Apache-2.0",
+      "commercial": "Yes",
+      "use": "Gaussian splat training",
+      "url": "https://github.com/ArthurBrussee/brush"
+    },
+    {
+      "name": "Spark",
+      "version": "2.4.0",
+      "licence": "MIT",
+      "commercial": "Yes",
+      "use": "splat rendering in the browser",
+      "url": "https://github.com/sparkjsdev/spark"
+    },
+    {
+      "name": "three.js",
+      "version": "r180",
+      "licence": "MIT",
+      "commercial": "Yes",
+      "use": "3D scene and camera in the browser",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "FFmpeg",
+      "version": "9.0",
+      "licence": "GPL-3.0 (this build)",
+      "commercial": "Yes, under GPL terms",
+      "use": "frame extraction with HDR tone mapping, video encoding",
+      "url": "https://ffmpeg.org"
+    },
+    {
+      "name": "OpenCV, NumPy",
+      "version": "5.0.0, 2.4.6",
+      "licence": "Apache-2.0, BSD-3-Clause",
+      "commercial": "Yes",
+      "use": "image sharpness, grid maths",
+      "url": "https://opencv.org"
+    },
+    {
+      "name": "plyfile",
+      "version": "1.1.5",
+      "licence": "GPL-3.0",
+      "commercial": "Yes, under GPL terms",
+      "use": "reading and writing splat files (command-line tools only)",
+      "url": "https://github.com/dranjan/python-plyfile"
+    },
+    {
+      "name": "PyMuPDF",
+      "version": "2.0",
+      "licence": "AGPL-3.0",
+      "commercial": "Yes, under AGPL terms",
+      "use": "building the PDF documents (build tool only, not part of the app)",
+      "url": "https://github.com/pymupdf/PyMuPDF"
+    },
+    {
+      "name": "Playwright",
+      "version": "1.64.1",
+      "licence": "Apache-2.0",
+      "commercial": "Yes",
+      "use": "automated browser tests and screen recording",
+      "url": "https://github.com/microsoft/playwright"
+    },
+    {
+      "name": "DJI Mimo (filming only)",
+      "version": "phone app",
+      "licence": "DJI end user licence",
+      "commercial": "Yes (our own recordings)",
+      "use": "camera app for the gimbal during capture",
+      "url": "https://www.dji.com/mimo"
+    },
+    {
+      "name": "Cloudflare Pages (free plan)",
+      "version": "hosted service",
+      "licence": "Cloudflare terms of service",
+      "commercial": "Yes",
+      "use": "hosting the static web app",
+      "url": "https://pages.cloudflare.com"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "venue": "Student suite: hall with kitchen counter and two rooms (team Claudus capture, 29 November 2026)",
+  "note": "Each place was marked on a real video frame (the undistorted frames in brush_dataset/images); scripts/pois_from_frames.py lifts the pixel to 3D with the structure-from-motion points around it. position, seenFrom and standAt, where present, were set by hand after testing the routes in the viewer.",
+  "pois": [
+    {
+      "id": "kitchen-sink",
+      "name": "Kitchen sink",
+      "category": "appliance",
+      "aliases": [
+        "wash basin",
+        "tap",
+        "water",
+        "washing"
+      ],
+      "description": "Steel sink under the tap on the kitchen counter.",
+      "frame": "frame_00360.jpg",
+      "pixel": [
+        1240,
+        516
+      ]
+    },
+    {
+      "id": "kitchen-counter",
+      "name": "Kitchen counter",
+      "category": "furniture",
+      "aliases": [
+        "worktop",
+        "platform",
+        "kitchen"
+      ],
+      "description": "Stone counter along the blue-tiled wall.",
+      "frame": "frame_00370.jpg",
+      "pixel": [
+        1400,
+        780
+      ],
+      "standAt": [
+        0.31,
+        -1.36
+      ]
+    },
+    {
+      "id": "kitchen-cabinet",
+      "name": "Kitchen cabinet",
+      "category": "storage",
+      "aliases": [
+        "cupboard",
+        "kitchen storage"
+      ],
+      "description": "Wooden wall cabinet above the counter.",
+      "frame": "frame_00360.jpg",
+      "pixel": [
+        1230,
+        245
+      ],
+      "radius": 70
+    },
+    {
+      "id": "blue-stool",
+      "name": "Blue stool",
+      "category": "seating",
+      "aliases": [
+        "stool",
+        "seat"
+      ],
+      "description": "Small plastic stool near the hall door.",
+      "frame": "frame_00360.jpg",
+      "pixel": [
+        853,
+        718
+      ],
+      "radius": 45,
+      "standAt": [
+        1.31,
+        -1.11
+      ]
+    },
+    {
+      "id": "hall-door",
+      "name": "Hall door",
+      "category": "door",
+      "aliases": [
+        "door",
+        "exit"
+      ],
+      "description": "Wooden door with the lock plate in the hall.",
+      "frame": "frame_00360.jpg",
+      "pixel": [
+        598,
+        440
+      ],
+      "radius": 70
+    },
+    {
+      "id": "room-a-door",
+      "name": "Room A door",
+      "category": "door",
+      "aliases": [
+        "door a"
+      ],
+      "description": "Door into Room A, off the hall.",
+      "frame": "frame_00310.jpg",
+      "pixel": [
+        1470,
+        92
+      ],
+      "radius": 70
+    },
+    {
+      "id": "shoe-rack",
+      "name": "Shoe rack",
+      "category": "storage",
+      "aliases": [
+        "footwear",
+        "shoes",
+        "slippers"
+      ],
+      "description": "Small rack in the hall corner.",
+      "frame": "frame_00310.jpg",
+      "pixel": [
+        400,
+        820
+      ],
+      "standAt": [
+        0.36,
+        -1.51
+      ]
+    },
+    {
+      "id": "switch-board",
+      "name": "Switch board",
+      "category": "appliance",
+      "aliases": [
+        "socket",
+        "plug",
+        "charging point",
+        "switches"
+      ],
+      "description": "Switches and sockets on the hall wall.",
+      "frame": "frame_00310.jpg",
+      "pixel": [
+        310,
+        474
+      ]
+    },
+    {
+      "id": "doormat",
+      "name": "Green doormat",
+      "category": "item",
+      "aliases": [
+        "mat",
+        "rug"
+      ],
+      "description": "Green mat in the hall.",
+      "frame": "frame_00520.jpg",
+      "pixel": [
+        1081,
+        490
+      ],
+      "seenFrom": [
+        0.9,
+        -1.5
+      ]
+    },
+    {
+      "id": "bed-a",
+      "name": "Bed",
+      "category": "furniture",
+      "aliases": [
+        "cot",
+        "mattress",
+        "sleep"
+      ],
+      "description": "Single bed with a wooden headboard.",
+      "frame": "frame_00610.jpg",
+      "pixel": [
+        520,
+        640
+      ],
+      "radius": 70
+    },
+    {
+      "id": "chair",
+      "name": "Red chair",
+      "category": "seating",
+      "aliases": [
+        "chair",
+        "seat"
+      ],
+      "description": "Cushioned chair between the bed and the desk.",
+      "frame": "frame_00610.jpg",
+      "pixel": [
+        850,
+        560
+      ]
+    },
+    {
+      "id": "desk-a",
+      "name": "Study desk",
+      "category": "furniture",
+      "aliases": [
+        "table",
+        "workstation",
+        "study table"
+      ],
+      "description": "Desk with a laptop, headphones and notebooks.",
+      "frame": "frame_00500.jpg",
+      "pixel": [
+        820,
+        420
+      ]
+    },
+    {
+      "id": "wall-shelf",
+      "name": "Wall shelf",
+      "category": "storage",
+      "aliases": [
+        "shelf",
+        "rack",
+        "jars"
+      ],
+      "description": "Blue open shelves above the desk.",
+      "frame": "frame_00490.jpg",
+      "pixel": [
+        840,
+        270
+      ]
+    },
+    {
+      "id": "wardrobe-a",
+      "name": "Wardrobe",
+      "category": "storage",
+      "aliases": [
+        "cupboard",
+        "closet",
+        "almirah",
+        "clothes"
+      ],
+      "description": "Tall wooden wardrobe with two doors.",
+      "frame": "frame_00480.jpg",
+      "pixel": [
+        1510,
+        400
+      ],
+      "radius": 70,
+      "standAt": [
+        0.51,
+        -4.76
+      ]
+    },
+    {
+      "id": "suitcase",
+      "name": "Suitcase",
+      "category": "storage",
+      "aliases": [
+        "luggage",
+        "trolley bag"
+      ],
+      "description": "Suitcase stored on top of the wardrobe.",
+      "frame": "frame_00580.jpg",
+      "pixel": [
+        160,
+        500
+      ]
+    },
+    {
+      "id": "curtain-window",
+      "name": "Window with red curtain",
+      "category": "fixture",
+      "aliases": [
+        "window",
+        "curtain",
+        "sunlight"
+      ],
+      "description": "Large window behind the red curtain.",
+      "frame": "frame_00440.jpg",
+      "pixel": [
+        940,
+        360
+      ]
+    },
+    {
+      "id": "tube-light",
+      "name": "Tube light",
+      "category": "fixture",
+      "aliases": [
+        "light",
+        "lamp"
+      ],
+      "description": "Tube light on the wall near the ceiling.",
+      "frame": "frame_00580.jpg",
+      "pixel": [
+        720,
+        620
+      ],
+      "radius": 90,
+      "standAt": [
+        0.56,
+        -4.56
+      ],
+      "position": [
+        -1.32,
+        2.3,
+        -4.9
+      ]
+    },
+    {
+      "id": "bed-b",
+      "name": "Bed",
+      "category": "furniture",
+      "aliases": [
+        "cot",
+        "mattress",
+        "sleep"
+      ],
+      "description": "Bed with a flower-print sheet and drawers underneath.",
+      "frame": "frame_00700.jpg",
+      "pixel": [
+        575,
+        258
+      ]
+    },
+    {
+      "id": "wardrobe-b",
+      "name": "Wardrobe",
+      "category": "storage",
+      "aliases": [
+        "cupboard",
+        "closet",
+        "almirah",
+        "clothes"
+      ],
+      "description": "Wooden wardrobe with drawers.",
+      "frame": "frame_00700.jpg",
+      "pixel": [
+        1400,
+        230
+      ],
+      "radius": 80
+    },
+    {
+      "id": "desk-b",
+      "name": "Study desk",
+      "category": "furniture",
+      "aliases": [
+        "table",
+        "workstation",
+        "study table"
+      ],
+      "description": "Desk under the window with a lamp.",
+      "frame": "frame_00720.jpg",
+      "pixel": [
+        800,
+        770
+      ],
+      "radius": 60,
+      "standAt": [
+        2.86,
+        -3.61
+      ]
+    },
+    {
+      "id": "air-conditioner",
+      "name": "Air conditioner",
+      "category": "appliance",
+      "aliases": [
+        "ac",
+        "cooler",
+        "aircon"
+      ],
+      "description": "Split air conditioner high on the blue wall.",
+      "frame": "frame_00750.jpg",
+      "pixel": [
+        540,
+        520
+      ],
+      "radius": 130
+    },
+    {
+      "id": "board-games",
+      "name": "Board games",
+      "category": "item",
+      "aliases": [
+        "catan",
+        "games"
+      ],
+      "description": "Board game boxes on top of the shelf.",
+      "frame": "frame_00640.jpg",
+      "pixel": [
+        1220,
+        150
+      ]
+    },
+    {
+      "id": "poster",
+      "name": "Poster",
+      "category": "item",
+      "aliases": [
+        "wall art",
+        "deadpool"
+      ],
+      "description": "Poster on the side of the blue shelf.",
+      "frame": "frame_00640.jpg",
+      "pixel": [
+        1130,
+        520
+      ]
+    },
+    {
+      "id": "guitar",
+      "name": "Guitar",
+      "category": "item",
+      "aliases": [
+        "music",
+        "instrument"
+      ],
+      "description": "Acoustic guitar standing beside the wardrobe.",
+      "frame": "frame_00680.jpg",
+      "pixel": [
+        640,
+        640
+      ],
+      "standAt": [
+        3.01,
+        -4.41
+      ]
+    }
+  ]
+}

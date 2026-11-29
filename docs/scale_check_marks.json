@@ -1,0 +1,11 @@
+{
+  "basis": "independent check of the model scale: floor tile sides (0.600 m module) in frames that took no part in setting the scale",
+  "pairs": [
+    { "frame": "frame_00610.jpg", "a": [775.4, 720.4], "b": [965.0, 753.8], "metres": 0.6, "what": "Room A floor tile, far side (video frame 610)" },
+    { "frame": "frame_00610.jpg", "a": [683.8, 812.9], "b": [900.4, 859.2], "metres": 0.6, "what": "Room A floor tile, near side (frame 610)" },
+    { "frame": "frame_00610.jpg", "a": [965.0, 753.8], "b": [900.4, 859.2], "metres": 0.6, "what": "Room A floor tile, right side (frame 610)" },
+    { "frame": "frame_00520.jpg", "a": [1247.5, 283.8], "b": [1201.9, 365.6], "metres": 0.6, "what": "hall tile seen through the Room A door, side 1 (frame 520)" },
+    { "frame": "frame_00520.jpg", "a": [1201.9, 365.6], "b": [1150.0, 464.4], "metres": 0.6, "what": "the next hall tile along the same line (frame 520)" },
+    { "frame": "frame_00520.jpg", "a": [975.0, 320.0], "b": [1201.9, 365.6], "metres": 0.6, "what": "hall tile crosswise side (frame 520)" }
+  ]
+}

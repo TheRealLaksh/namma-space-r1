@@ -1,0 +1,37 @@
+{
+  "rotation": [
+    6.262193859367977,
+    -34.359598376142436,
+    -176.58444219208593
+  ],
+  "scale": 0.61057,
+  "offset": [
+    1.0686974353083338,
+    1.6640636507037245,
+    -2.8358575076718906
+  ],
+  "eyeY": 1.61,
+  "start": [
+    -0.398,
+    -1.248
+  ],
+  "startYaw": -90.0,
+  "speed": 1.3,
+  "bounds": [
+    -1.8133455142928294,
+    4.306763255511465,
+    -6.173787669222168,
+    0.9201844117925341
+  ],
+  "cameras": 673,
+  "assumedPhoneHeightM": 1.4,
+  "tiltCorrectedDeg": 5.1678153768821,
+  "wallsLevelledDeg": 3.01,
+  "floorLevelledDeg": 0.0,
+  "scaleSource": "floor tile grout lines 0.600 m apart; the tile size was measured against the two 1.000 m tape marks (video frame 840: grout lines meet at 89.5 degrees, square tiles, 0.600 m with the tapes 1.000 m apart edge to edge)",
+  "scaleFactorApplied": 1.1502305147406682,
+  "cameraHeightMedianM": 1.61,
+  "fov": 62.0,
+  "startFrame": "frame_00360.jpg",
+  "background": "#d8d0d2"
+}

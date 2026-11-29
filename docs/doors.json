@@ -1,0 +1,7 @@
+{
+  "note": "Doors that stood shut in early shots and were open when walked through (see pipeline/door_masks.py). Corners marked on undistorted frames.",
+  "doors": [
+    { "name": "Room A door", "wall_z": -2.69, "frame": "frame_00344.jpg", "corners": [[778, 98], [1128, 108]], "closed_before": 430 },
+    { "name": "Room B door", "wall_z": -2.69, "frame": "frame_00360.jpg", "corners": [[88, 15], [246, 72], [306, 773], [160, 880]], "closed_before": 625 }
+  ]
+}
