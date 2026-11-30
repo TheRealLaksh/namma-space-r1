@@ -1,23 +1,60 @@
-# Namma Space: one phone video to a walkable, searchable 3D twin
+<div align="center">
+
+# Namma Space
+
+**One phone video in. A walkable, searchable 3D twin out.**
+
+Team Claudus · Round 2 · Namma Space, Techfest IIT Bombay 2026 (sponsored by Juspay)
+
+<a href="https://namma-space-claudus.pages.dev"><img alt="Open the live app" src="https://img.shields.io/badge/live_app-open_it-f97316?style=for-the-badge&labelColor=111111"></a>
+
+<b><a href="https://namma-space-claudus.pages.dev">namma-space-claudus.pages.dev</a></b><br>
+<sub>Desktop browser with WebGL 2. The model is 23.5 MB, so the first load takes a moment.</sub>
 
 [![tests](https://github.com/TheRealLaksh/namma-space-r1/actions/workflows/test.yml/badge.svg?branch=round-2)](https://github.com/TheRealLaksh/namma-space-r1/actions/workflows/test.yml)
+![Python 3.11](https://img.shields.io/badge/python-3.11-111111?style=flat-square)
+![Node 22](https://img.shields.io/badge/node-22-111111?style=flat-square)
+![MIT licence](https://img.shields.io/badge/licence-MIT-111111?style=flat-square)
 
-Round 2 entry of **team Claudus** for Namma Space (Techfest IIT Bombay 2026, sponsored by Juspay).
+<a href="https://namma-space-claudus.pages.dev"><img src="docs/figs/demo.webp" width="100%" alt="Searching for the guitar in the live app, following the route on the floor and arriving in Room B"></a>
 
-**Live app: https://namma-space-claudus.pages.dev** (desktop browser with WebGL 2; the model is 23.5 MB, so the first load takes a moment)
+<sub>Recorded in the live app: search <b>guitar</b>, get a route around the furniture, press <b>Guide me</b>.</sub>
+
+<a href="#try-it-in-one-minute">Try it</a> · <a href="#how-it-works">How it works</a> · <a href="#setup">Setup</a> · <a href="#results">Results</a> · <a href="#our-work-and-open-source">Credits</a>
+
+</div>
+
+| 552 / 552 | 0 | 29.15 dB | 56 fps |
+|:---:|:---:|:---:|:---:|
+| routes found between our 24 places | route points outside the walkable floor | mean PSNR on views never trained on | live app at 1080p on our laptop (RTX 5050) |
+
+<sub>How each number was measured, including the ones below our own targets, is in <a href="#results">Results</a>.</sub>
+
+## Our space
 
 We filmed our own student suite (a hall with a kitchen counter and two rooms, about 35 m²) in one 5 min 50 s 4K take with an iPhone on a gimbal. The pipeline turns that video into a photorealistic 3D Gaussian-splat model, derives a walkable map from it, and serves a browser app where you can walk with WASD and mouse, search for a place and follow a route that goes around the furniture. No manual 3D modelling: the geometry comes only from the video; we add the names of places and the outlines of rooms.
 
-![A route to the guitar in our space: arrows on the floor, turn-by-turn steps, name tags on places and the minimap](docs/figs/app_route.jpg)
+![Four frames from the raw walkthrough video: the kitchen, a bedroom, a bed from close up and the blue tape marks on the floor](docs/figs/capture_examples.jpg)
+
+<div align="center"><sub>Frames from the raw take. How to film a space the same way: <a href="docs/CAPTURE_SOP_v2.md">capture procedure</a>.</sub></div>
 
 ## Try it in one minute
 
-1. Open the live app, click **Enter**, then **Start exploring**.
+1. Open the [live app](https://namma-space-claudus.pages.dev), click **Enter**, then **Start exploring**.
 2. Press `/` and type `closet` (synonym: finds the wardrobes), `guitr` (typo) or `wash basin` (finds the kitchen sink).
 3. Pick a result: the route appears on the floor and the minimap. Choose **Guide me**, **Jump there**, or walk it yourself.
 4. Click the view, aim at something and press `E` to see what it is called. Click the minimap to travel. Press `G` to see the walkable floor.
 
-![Searching "closet" finds the wardrobes through a synonym, nearest first, with walking distances](docs/figs/app_search.jpg)
+<table>
+<tr>
+<td width="50%"><img src="docs/figs/app_search.jpg" alt="Searching closet finds the wardrobes through a synonym, nearest first, with walking distances"></td>
+<td width="50%"><img src="docs/figs/app_route.jpg" alt="A route to the guitar: arrows on the floor, turn-by-turn steps, name tags on places and the minimap"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Search.</b> "closet" finds the wardrobes, nearest first</sub></td>
+<td align="center"><sub><b>Route.</b> floor arrows, turn-by-turn steps, minimap</sub></td>
+</tr>
+</table>
 
 To run the same app locally, only Python is needed (the model is in the repository):
 
@@ -31,12 +68,12 @@ python -m http.server 8088 --directory viewer      # open http://localhost:8088
 
 | Judging area | What it does | Code |
 |---|---|---|
-| Spatial indexing and POI tagging | 24 named places and 3 rooms, hash-grid point index, "which room is this" raster, tagging from video frames or in the browser | `viewer/src/poi/`, `scripts/pois_from_frames.py` |
-| Pathfinding | Walkable grid derived from the splat itself, A* with wall comfort cost, string pulling, turn-by-turn steps | `pipeline/build_navgrid.py`, `viewer/src/nav/` |
-| Search and transition | Synonyms, typo and prefix tolerance, nearest first on ties, guided walk or glide, minimap | `viewer/src/search/`, `viewer/src/app/`, `viewer/src/ui/` |
-| Code and setup | Small modules, unit and browser tests, one command from video to web app | `test/`, `pipeline/run_all.py` |
+| **Spatial indexing and POI tagging** | 24 named places and 3 rooms, hash-grid point index, "which room is this" raster, tagging from video frames or in the browser | `viewer/src/poi/`, `scripts/pois_from_frames.py` |
+| **Pathfinding** | Walkable grid derived from the splat itself, A* with wall comfort cost, string pulling, turn-by-turn steps | `pipeline/build_navgrid.py`, `viewer/src/nav/` |
+| **Search and transition** | Synonyms, typo and prefix tolerance, nearest first on ties, guided walk or glide, minimap | `viewer/src/search/`, `viewer/src/app/`, `viewer/src/ui/` |
+| **Code and setup** | Small modules, unit and browser tests, one command from video to web app | `test/`, `pipeline/run_all.py` |
 
-## Architecture
+## How it works
 
 ```mermaid
 flowchart TD
@@ -75,6 +112,12 @@ Orange: our code (steps 1, 2, 8 and the app are our code around open-source tool
 
 A splat has no surfaces to collide with. `pipeline/build_navgrid.py` slices every Gaussian with horizontal planes from 12 cm to 1.6 m (10 cm apart, the idea of [NavGSim](https://arxiv.org/html/2603.15186)) into a 5 cm grid. A cell is occupied when at least 3 slices cover it; the coverage threshold is the one that best separates cells holding structure-from-motion points from cells that camera rays prove empty. Rays and the filmed path mark free floor (the [OctoMap](https://octomap.github.io/) carving idea). Space never observed counts as blocked. A 25 cm body margin is removed, except along the filmed path so that doorways stay open.
 
+<div align="center">
+<img src="docs/figs/navgrid.png" width="420" alt="Top view of the walkable grid of the three rooms">
+<br>
+<sub>Our three rooms from above. Green: walkable. Red: occupied. Grey: free but not walkable, such as the body margin. Black: never observed. Orange dots: the filmed path.</sub>
+</div>
+
 `viewer/src/nav/planner.js` plans with 8-connected A* (no corner cutting, mild cost near the edges), straightens the path where there is line of sight and rounds corners only where the rounded line stays walkable. The same grid stops you at walls and furniture when you walk by hand, and the route is planned again as you move.
 
 ### Places and search
@@ -88,7 +131,9 @@ Places and room outlines live in one file, `viewer/assets/pois.json`, in metres 
 
 For each place the viewer picks a standing spot on walkable floor, on the side it was seen from and not behind a wall. Search (`viewer/src/search/search.js`) covers names, other names, category, room and description, with stemming, synonym groups, prefix and typo tolerance; rooms are destinations too.
 
-## Setup (Windows, Python 3.11)
+## Setup
+
+Windows, Python 3.11.
 
 | Tool | Where to get it | Put it | Needed for |
 |---|---|---|---|
@@ -147,7 +192,9 @@ node scripts/nav_eval.mjs viewer/assets/nav.json viewer/assets/pois.json docs/na
 
 The sample data is `test/sample_frames/`; the expected output of `test/run_test.py` is in `test/expected/run_test.txt` (36 of 36 frames registered; about 1.5 minutes on our laptop). Set `E2E_HEADLESS=1` to hide the test browser. The last command repeats the navigation measurements below.
 
-## Results of the submitted capture
+## Results
+
+Measured on the submitted capture.
 
 | Measure | Result | How it was measured |
 |---|---|---|
@@ -179,7 +226,20 @@ The sample data is `test/sample_frames/`; the expected output of `test/run_test.
 
 ## Controls
 
-`W A S D` walk (the up and down arrows too; left and right turn), `Shift` goes faster, drag to look or click to capture the mouse (`Esc` frees it), `/` or `Ctrl+K` search, `E` name what you aim at, `M` minimap, `G` walkable floor, `F` frame rate, `?` help. In edit mode (or with `?debug`), `K` measures a length and `C` opens calibration. On a phone, drag the left half to walk and the right half to look. Address options: `?to=<place-id>` opens a route (for example `?to=guitar`), `?edit` tagging mode, `?clean=1` hides the panels.
+| Key | What it does |
+|---|---|
+| `W` `A` `S` `D` | walk (the up and down arrows too; left and right turn) |
+| `Shift` | go faster |
+| drag, or click | look around, or capture the mouse (`Esc` frees it) |
+| `/` or `Ctrl+K` | search |
+| `E` | name what you aim at |
+| `M` | minimap |
+| `G` | walkable floor |
+| `F` | frame rate |
+| `?` | help |
+| `K`, `C` | measure a length, open calibration (edit mode or `?debug`) |
+
+On a phone, drag the left half to walk and the right half to look. Address options: `?to=<place-id>` opens a route (for example `?to=guitar`), `?edit` tagging mode, `?clean=1` hides the panels.
 
 ## Host it
 
@@ -207,3 +267,10 @@ The viewer is the static folder `viewer/`. For Cloudflare Pages: `npx wrangler l
 | [Cloudflare Pages](https://pages.cloudflare.com) | free plan | hosting the static app | Cloudflare terms of service |
 
 The interface icons are our own drawings in the style of [Phosphor Icons](https://phosphoricons.com) (MIT).
+
+## Rounds
+
+| Branch | What is in it |
+|---|---|
+| [`round-1`](https://github.com/TheRealLaksh/namma-space-r1/tree/round-1) | Round 1: the free-roaming 3D model and web viewer |
+| [`round-2`](https://github.com/TheRealLaksh/namma-space-r1/tree/round-2) | Round 2 (this branch): places, search and navigation |
