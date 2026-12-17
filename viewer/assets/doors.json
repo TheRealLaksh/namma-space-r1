@@ -4,7 +4,7 @@
   {
    "name": "Door A",
    "leaf": "door_a_leaf.spz",
-   "splats": 4860,
+   "splats": 4829,
    "hinge": [
     -0.8631620221429456,
     -0.845120365596758,
@@ -37,7 +37,7 @@
   {
    "name": "Door B",
    "leaf": "door_b_leaf.spz",
-   "splats": 11708,
+   "splats": 11674,
    "hinge": [
     1.4867340169856675,
     -0.05224101897381842,

@@ -50,9 +50,11 @@
     <p id="splash-venue" class="splash-venue" hidden></p>
     <p id="splash-lead" class="lead">A walkable 3D scan of a real space. Search a place, then follow the way there.</p>
     <p id="msg" role="status">Loading the 3D scene…</p>
-    <div id="bar" class="bar unknown" role="progressbar" aria-label="Loading the 3D scene" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div id="bar" class="bar unknown" role="progressbar" aria-label="Loading the 3D scene" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div>
     <p id="load-detail" class="small"></p>
+    <p id="load-eta" class="small"></p>
     <dl id="splash-stats" class="splash-stats" hidden></dl>
+    <p id="load-bg" class="load-bg" hidden></p>
     <div class="splash-actions">
       <button id="go" type="button" class="btn primary large" disabled>Enter</button>
       <button id="go-tour" type="button" class="btn large" hidden><svg class="icon" aria-hidden="true"><use href="#i-tour"/></svg><span>Guided tour</span></button>
@@ -108,6 +110,7 @@
   <p class="route-tip small">Or walk it yourself, the line follows you.</p>
 </aside>
 
+<div id="sharpen" class="panel sharpen" hidden><i class="sharpen-ring" aria-hidden="true"></i><span id="sharpen-text"></span></div>
 <div id="next-turn" class="panel next-turn" hidden aria-live="polite"><span id="next-icon" class="next-icon"></span><span class="next-text"><b id="next-what"></b><span id="next-when"></span></span></div>
 
 <div id="card" class="panel sheet card" hidden role="status">

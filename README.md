@@ -30,7 +30,7 @@ filmed on 17 December. Every strip of blue tape on the floor is exactly 1 m long
 <!-- REFRESH AFTER BUILD 5: every number in this table (see submission/finals/REFRESH_AFTER_BUILD5.md in the private repo) -->
 | Measure | Result | Source |
 |---|---|---|
-| Quality on views never trained on | PSNR 26.64 dB mean (median 26.97), SSIM 0.889, on 181 held-out frames | `pipeline/eval_renders.py`, every 20th frame held out |
+| Quality on views never trained on | PSNR 26.55 dB mean (median 27.12), SSIM 0.889, on 181 held-out frames | `pipeline/eval_renders.py`, every 20th frame held out |
 | Model | 5.08 million splats, the same model on the laptop and on the web (`viewer/assets/scene.spz` and 3 more parts streamed after it, each under 23 MiB) | splat counts read from the `.spz` headers |
 | Walkable floor | 195.6 m², floor heights from -0.20 m to 1.06 m (stage and stepped aisles) | `viewer/assets/nav.json` stats, built with `--levels` |
 | Places | 38 places in 7 zones, every one with a walkable standing spot | `scripts/nav_eval.mjs` |

@@ -15,6 +15,7 @@ import { createDebugStats } from "./ui/debug-stats.js";
 import { $ } from "./ui/dom.js";
 import { createHelp } from "./ui/help.js";
 import { toast } from "./ui/panels.js";
+import { createSharpenPill } from "./ui/sharpen-pill.js";
 import { createSplash } from "./ui/splash.js";
 
 const qs = new URLSearchParams(location.search);
@@ -53,9 +54,10 @@ async function start() {
   let viewer, loaded;
   try {
     viewer = createViewer(cfg, {
-      onProgress: (done, total) => splash.progress(done, total),
       onContextLost: () => splash.fail("The 3D view stopped", "The graphics driver reset the page. Reload to continue."),
     });
+    splash.track(viewer.loading, { splatTotal: cfg.splatTotal });
+    window.__nammaspaceLoading = viewer.loading.state; // readable before the viewer handle exists (it appears once the venue is ready)
     loaded = await viewer.ready(qs);
   } catch (e) {
     console.warn("model load failed:", e);
@@ -167,8 +169,10 @@ async function start() {
   });
 
   // ---- start ----
+  const sharpen = createSharpenPill({ loading: viewer.loading, enabled: !clean, reducedMotion });
   enterScene = (tour = false) => {
     splash.hide();
+    sharpen.show();
     active = true;
     document.body.classList.add("entered");
     if (!autostart && !clean && !reducedMotion()) { // stepping in: the venue rushes into focus and the interface lands around it
@@ -197,6 +201,7 @@ async function start() {
     get route() { const r = explorer?.session.route; return r ? { ...r, poi: r.target } : null; },
     get guide() { return explorer?.session.guide ?? null; },
     get tour() { return explorer?.tour ?? null; },
+    loading: viewer.loading.state, // { partsLoaded, partsTotal, bytesLoaded, bytesTotal }, kept up to date
     get doors() { return doors?.doors.map((d) => ({ name: d.name, angle: d.motion.angle, open: d.motion.open, at: [d.at.x, d.at.z], out: [d.outW.x, d.outW.z] })) ?? []; },
   };
 

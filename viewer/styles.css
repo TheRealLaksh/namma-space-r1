@@ -104,9 +104,24 @@ kbd { display: inline-block; min-width: 22px; margin-right: 3px; padding: 0 6px;
 .sheet-ar .wordmark .mark { width: 22px; height: 22px; }
 .sheet-ar .brand-name { font-size: 18px; }
 #msg { margin-top: var(--s3); overflow-wrap: anywhere; color: var(--c-ink-2); }
-.bar { width: min(300px, 100%); height: 3px; border-radius: 2px; background: var(--c-hover); overflow: hidden; }
+.bar { width: min(300px, 100%); height: 4px; border-radius: 2px; background: var(--c-hover); overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) linear; }
 .bar.unknown i { width: 35%; transform: none; animation: slide 1.2s ease-in-out infinite; }
+.bar { position: relative; }
+.bar b { position: absolute; top: 0; bottom: 0; left: calc(var(--gate, 0) * 100%); width: 2px; margin-left: -1px; background: var(--c-ink); opacity: 0; }
+.bar.gated b { opacity: .7; }
+#load-eta { min-height: 1.45em; margin-top: calc(-1 * var(--s2)); color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.splash.ready #load-eta, .splash.failed #load-eta { display: none; }
+.load-bg { max-width: 64ch; color: var(--c-ink-2); font-size: var(--fs-s); }
+.load-bg::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--c-accent); vertical-align: 1px; animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .35; } }
+
+/* after Enter, while the detail parts are still coming: a small pill under the top edge that fades out when they are in */
+.sharpen { left: 50%; top: var(--edge-top); z-index: 8; display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px; translate: -50% 0; color: var(--c-ink-2); font-size: var(--fs-s); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; transition: opacity .6s var(--ease); animation: fadein .4s var(--ease); }
+.sharpen.gone { opacity: 0; }
+.sharpen-ring { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--c-accent) calc(var(--p, 0) * 1turn), var(--c-hover) 0); -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.5px); mask: radial-gradient(circle, transparent 4px, #000 4.5px); }
+body:has(#next-turn:not([hidden])) .sharpen { top: calc(var(--edge-top) + 76px); }
+body.clean .sharpen, .splash:not([hidden]) ~ .sharpen { display: none !important; }
 @keyframes slide { from { translate: -110% 0; } to { translate: 300% 0; } }
 .splash.ready .bar, .splash.failed .bar, .splash.failed .lead { display: none; }
 #load-detail { min-height: 1.45em; color: var(--c-ink-3); font-variant-numeric: tabular-nums; }
@@ -138,7 +153,7 @@ kbd { display: inline-block; min-width: 22px; margin-right: 3px; padding: 0 6px;
 .welcome .splash-brand span { white-space: nowrap; }
 .welcome .brand-event { display: inline; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .3); color: rgba(245, 244, 241, .85); font-size: 13px; }
 .welcome .lead { max-width: 44ch; color: rgba(245, 244, 241, .86); font-size: clamp(16px, 1.45vw, 21px); line-height: 1.45; }
-.welcome #msg, .welcome #load-detail { display: none; }
+.welcome #msg, .welcome #load-detail, .welcome #load-eta { display: none; }
 .welcome .splash-stats { display: flex; flex-wrap: wrap; gap: var(--s5) clamp(24px, 3.4vw, 56px); margin: var(--s2) 0 var(--s2); padding: var(--s4) 0 0; border-top: 1px solid var(--c-line-2); }
 .splash-stats div { display: flex; flex-direction: column-reverse; }
 .splash-stats dt { color: var(--c-ink-2); font-size: var(--fs-s); }
@@ -389,6 +404,7 @@ body.clean :is(.hud, .stats, .toolbar, #cross) { display: none !important; }
   .stats { top: auto; right: var(--edge-x); bottom: calc(var(--edge-bottom) + 190px); }
   #toast { top: auto; bottom: calc(var(--edge-bottom) + 190px); }
   .splash.welcome { padding: 24px 22px max(28px, env(safe-area-inset-bottom)); }
+  .sharpen, body:has(#next-turn:not([hidden])) .sharpen { top: auto; bottom: calc(var(--edge-bottom) + 4px); } /* the map holds the top right */
   .welcome .splash-stats { gap: var(--s4) var(--s5); }
   .welcome .splash-actions { width: 100%; }
   .welcome .splash-actions .btn { flex: 1; padding: 0 18px; }

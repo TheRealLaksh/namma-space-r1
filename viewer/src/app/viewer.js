@@ -2,6 +2,7 @@
 // `onStep` moves the visitor, then the camera is placed, then `onOverlay` draws what depends on the camera.
 import * as THREE from "three";
 import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
+import { createLoadProgress, probeSizes } from "./load-progress.js";
 import { pickPixelRatio } from "./pixel-ratio.js";
 
 const DEFAULT_CONFIG = {
@@ -41,6 +42,7 @@ export function hasWebGL2() {
 /**
  * @param {object} cfg from loadConfig
  * @param {{onProgress?: (loaded:number, total:number) => void, onContextLost?: () => void}} [hooks]
+ *   `onProgress` follows the first file; `viewer.loading` follows every file (see load-progress.js)
  */
 export function createViewer(cfg, { onProgress, onContextLost } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
@@ -64,19 +66,32 @@ export function createViewer(cfg, { onProgress, onContextLost } = {}) {
   document.body.prepend(renderer.domElement);
   scene.add(new SparkRenderer({ renderer }));
 
+  const partUrls = cfg.splatParts || [];
+  const loading = createLoadProgress([cfg.splat, ...partUrls]);
+  if (partUrls.length) probeSizes(loading);
+  const total = (e) => (e?.lengthComputable === false ? 0 : e?.total ?? 0);
   const splat = new SplatMesh({
     url: cfg.splat,
     minRaycastOpacity: 0.1,   // picking: most splats in an indoor scan are translucent
-    onProgress: (e) => onProgress?.(e?.loaded ?? 0, e?.lengthComputable === false ? 0 : e?.total ?? 0),
+    onProgress: (e) => { loading.progress(0, e?.loaded ?? 0, total(e)); onProgress?.(e?.loaded ?? 0, total(e)); },
   });
   scene.add(splat);
   // Extra detail: a big model is served as several files under the host's 25 MiB limit. The first file holds the most
-  // visible splats, so the venue shows at once; the parts are children of it (same transform) and stream in after.
-  const parts = (cfg.splatParts || []).map((url) => {
-    const part = new SplatMesh({ url, minRaycastOpacity: 0.1 });
-    splat.add(part);
-    return part;
+  // visible splats, so the venue shows at once; the parts are children of it (same transform). They start only once the
+  // first file is in, one after another, so the first file has the whole connection and each part sharpens the view
+  // as soon as it lands.
+  const parts = [];
+  const partsLoaded = splat.initialized.then(async () => {
+    loading.done(0);
+    for (let i = 0; i < partUrls.length; i++) {
+      const part = new SplatMesh({ url: partUrls[i], minRaycastOpacity: 0.1, onProgress: (e) => loading.progress(i + 1, e?.loaded ?? 0, total(e)) });
+      splat.add(part);
+      parts.push(part);
+      try { await part.initialized; } catch (e) { console.warn("a detail part did not load", partUrls[i], e); }
+      loading.done(i + 1); // a part that failed counts as finished: the venue is whole without it, only softer
+    }
   });
+  partsLoaded.catch(() => {}); // the first file failing is reported by ready()
 
   const state = {
     yaw: THREE.MathUtils.degToRad(cfg.startYaw),
@@ -105,7 +120,6 @@ export function createViewer(cfg, { onProgress, onContextLost } = {}) {
       if (!qs.has("keepstart") && !cfg.start.some(Boolean)) { state.pos.x = c.x; state.pos.z = c.z; }
     }
     const count = (m) => m.packedSplats?.numSplats ?? m.numSplats ?? 0;
-    Promise.all(parts.map((p) => p.initialized)).catch((e) => console.warn("a detail part did not load", e));
     return { bounds, splatCount: cfg.splatTotal ?? count(splat) };
   }
 
@@ -122,7 +136,7 @@ export function createViewer(cfg, { onProgress, onContextLost } = {}) {
   });
 
   return {
-    THREE, renderer, scene, camera, splat, state, applyTransform, ready,
+    THREE, renderer, scene, camera, splat, state, applyTransform, ready, loading, partsLoaded,
     makeSplat: (opts) => new SplatMesh(opts),
     onStep: (cb) => steps.push(cb),
     onOverlay: (cb) => overlays.push(cb),
