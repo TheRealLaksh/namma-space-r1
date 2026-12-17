@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<title>Parallax · Team Claudus</title>
+<meta name="description" content="Parallax by Team Claudus (Namma Space, Techfest IIT Bombay 2026). Walk through a 3D space rebuilt from a phone video. Search a place, then follow the path that goes around the furniture. WASD and mouse, no install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Crect x='6' y='6' width='14' height='14' rx='3.5' fill='none' stroke='%23f5f4f1' stroke-width='2' opacity='.6'/%3E%3Crect x='12' y='12' width='14' height='14' rx='3.5' fill='%23ff7a3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icons drawn on a 256 grid with round 16-unit strokes, in the style of Phosphor Icons (MIT, phosphoricons.com). -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 256 256"><circle cx="112" cy="112" r="76"/><path d="M166 166l58 58"/></symbol>
+  <symbol id="i-close" viewBox="0 0 256 256"><path d="M64 64l128 128M192 64L64 192"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 256 256"><circle cx="150" cy="46" r="22"/><path d="M64 128l40-40 40-4 28 44 44 12M144 84l-32 76 44 36 8 44M112 160l-20 40-44 28"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 256 256"><path d="M96 232l16-80-56-24 104-104-16 80 56 24z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 256 256"><rect x="56" y="56" width="144" height="144" rx="16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 256 256"><path d="M80 48l128 80-128 80z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 256 256"><path d="M88 52v152M168 52v152"/></symbol>
+  <symbol id="i-tour" viewBox="0 0 256 256"><circle cx="64" cy="192" r="24"/><circle cx="192" cy="64" r="24"/><path d="M88 192h72a36 36 0 0 0 0-72H96a36 36 0 0 1 0-72h72"/></symbol>
+  <symbol id="i-next" viewBox="0 0 256 256"><path d="M96 48l80 80-80 80"/></symbol>
+  <symbol id="i-back" viewBox="0 0 256 256"><path d="M160 48l-80 80 80 80"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 256 256"><circle cx="104" cy="44" r="18"/><path d="M104 84v64h56l28 60h24M104 112h44"/><path d="M148 190a56 56 0 1 1-60-78"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 256 256"><path d="M128 216V40M56 112l72-72 72 72"/></symbol>
+  <symbol id="i-turn-left" viewBox="0 0 256 256"><path d="M80 48L32 96l48 48M32 96h128a48 48 0 0 1 48 48v72"/></symbol>
+  <symbol id="i-turn-right" viewBox="0 0 256 256"><path d="M176 48l48 48-48 48M224 96H96a48 48 0 0 0-48 48v72"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256"><path d="M128 232s-76-62-76-128a76 76 0 0 1 152 0c0 66-76 128-76 128z"/><circle cx="128" cy="104" r="28"/></symbol>
+  <symbol id="i-help" viewBox="0 0 256 256"><circle cx="128" cy="128" r="96"/><path d="M100 100a28 28 0 1 1 40 25c-8 4-12 10-12 19"/><path d="M128 180h.5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 256 256"><path d="M160 48h48v48M208 48l-56 56M96 208H48v-48M48 208l56-56"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 256 256"><path d="M152 56v48h48M152 104l56-56M104 200v-48H56M104 152l-56 56"/></symbol>
+  <symbol id="i-toilet" viewBox="0 0 256 256"><circle cx="80" cy="52" r="20"/><circle cx="176" cy="52" r="20"/><path d="M80 96v128M56 96h48l8 72H48zM176 96v128M152 96h48v80h-48z"/></symbol>
+  <symbol id="i-elevator" viewBox="0 0 256 256"><rect x="40" y="32" width="176" height="192" rx="12"/><path d="M128 32v192M76 116l20-24 20 24M140 140l20 24 20-24"/></symbol>
+  <symbol id="i-stage" viewBox="0 0 256 256"><path d="M32 168h192v48H32zM56 168V56h144v112"/><path d="M88 56c0 40 16 64 40 64s40-24 40-64"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 256 256"><path d="M112 40H56v176h56M168 88l40 40-40 40M96 128h112"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 256 256"><path d="M72 40h112v96H72zM48 136h160v32H48zM72 168v48M184 168v48"/></symbol>
+  <symbol id="i-counter" viewBox="0 0 256 256"><path d="M32 104h192v32H32zM48 136v80h160v-80M96 104V56h64v48"/></symbol>
+  <symbol id="i-map" viewBox="0 0 256 256"><path d="M32 64l64-24 64 32 64-24v144l-64 24-64-32-64 24zM96 40v144M160 72v144"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 256 256"><path d="M128 40l96 168H32zM128 104v44M128 178h.5"/></symbol>
+</svg>
+
+<div id="splash" class="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="splash-card">
+    <div class="wordmark splash-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/><rect x="11" y="11" width="18" height="18" rx="4.5" fill="#ff7a3d"/></svg><span class="brand-name">Parallax</span><span class="brand-team">Team Claudus</span><span class="brand-event">Namma Space, Techfest IIT Bombay 2026</span></div>
+    <svg class="icon splash-warning" aria-hidden="true"><use href="#i-warning"/></svg>
+    <h1 id="splash-title">Opening the venue</h1>
+    <p id="splash-venue" class="splash-venue" hidden></p>
+    <p id="splash-lead" class="lead">A walkable 3D scan of a real space. Search a place, then follow the way there.</p>
+    <p id="msg" role="status">Loading the 3D scene…</p>
+    <div id="bar" class="bar unknown" role="progressbar" aria-label="Loading the 3D scene" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p id="load-detail" class="small"></p>
+    <dl id="splash-stats" class="splash-stats" hidden></dl>
+    <div class="splash-actions">
+      <button id="go" type="button" class="btn primary large" disabled>Enter</button>
+      <button id="go-tour" type="button" class="btn large" hidden><svg class="icon" aria-hidden="true"><use href="#i-tour"/></svg><span>Guided tour</span></button>
+    </div>
+    <button id="retry" type="button" class="btn primary large" hidden>Try again</button>
+    <p class="splash-credit">Namma Space, Techfest IIT Bombay 2026</p>
+    <p id="splash-keys" class="splash-keys for-mouse" hidden><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span><span>Drag to look</span><span><kbd>/</kbd> search</span><span><kbd>P</kbd> tour</span><span><kbd>?</kbd> all controls</span></p>
+  </div>
+</div>
+
+<div id="cross" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+<div id="portal" class="portal" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div id="search" class="panel search" role="search">
+  <div class="field">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search places" placeholder="Search places and things…" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <kbd class="field-key" aria-hidden="true">/</kbd>
+    <button id="qclear" type="button" class="icon-btn" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="results-panel" class="results-panel" hidden>
+    <div id="results-head" class="eyebrow" aria-live="polite"></div>
+    <div id="chips" class="chips" hidden></div>
+    <ul id="results" role="listbox" aria-label="Places"></ul>
+    <div class="results-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> show the way</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button id="tour-open" type="button" class="panel icon-btn" aria-label="Guided tour" title="Guided tour (P)" hidden><svg class="icon" aria-hidden="true"><use href="#i-tour"/></svg></button>
+  <button id="step-free" type="button" class="panel icon-btn toggle" aria-pressed="false" aria-label="Step-free routes only" title="Step-free routes only (L)" hidden><svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg></button>
+  <button id="help-open" type="button" class="panel icon-btn" aria-label="Controls help" title="Controls (?)"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+</div>
+<div id="stats" class="panel stats" hidden></div>
+
+<aside id="route" class="panel sheet route" hidden aria-labelledby="route-name">
+  <div class="route-progress" aria-hidden="true"><i id="route-bar"></i></div>
+  <div class="sheet-head">
+    <div class="sheet-title">
+      <div id="route-room" class="eyebrow"></div>
+      <h2 id="route-name"></h2>
+    </div>
+    <button id="route-close" type="button" class="icon-btn" aria-label="Cancel route" title="Cancel route"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p class="route-stats"><b id="route-dist"></b> <span id="route-time"></span></p>
+  <ol id="route-steps" class="route-steps" aria-label="Directions"></ol>
+  <div class="actions">
+    <button id="route-guide" type="button" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-walk"/></svg><span>Guide me</span></button>
+    <button id="route-jump" type="button" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-jump"/></svg><span>Jump there</span></button>
+  </div>
+  <p class="route-tip small">Or walk it yourself, the line follows you.</p>
+</aside>
+
+<div id="next-turn" class="panel next-turn" hidden aria-live="polite"><span id="next-icon" class="next-icon"></span><span class="next-text"><b id="next-what"></b><span id="next-when"></span></span></div>
+
+<div id="card" class="panel sheet card" hidden role="status">
+  <div class="card-head"><span id="card-icon" class="card-icon"></span><div class="card-title"><div id="card-eyebrow" class="eyebrow"></div>
+  <h2 id="card-name"></h2></div></div>
+  <p id="card-desc"></p>
+  <div class="actions">
+    <button id="card-go" type="button" class="btn primary">Take me there</button>
+    <button id="card-search" type="button" class="btn primary">Search another place</button>
+    <button id="card-close" type="button" class="btn">Close</button>
+  </div>
+</div>
+
+<section id="tour" class="panel tour" hidden aria-label="Guided tour">
+  <div class="tour-text">
+    <div id="tour-count" class="eyebrow" aria-live="polite"></div>
+    <h2 id="tour-name"></h2>
+    <p id="tour-caption" aria-live="polite"></p>
+  </div>
+  <div class="tour-controls">
+    <button id="tour-back" type="button" class="icon-btn" aria-label="Previous stop" title="Previous stop"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <button id="tour-play" type="button" class="icon-btn tour-play" aria-label="Pause the tour" title="Pause or continue (P)"></button>
+    <button id="tour-next" type="button" class="icon-btn" aria-label="Next stop" title="Next stop"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button id="tour-end" type="button" class="icon-btn" aria-label="End the tour" title="End the tour (Esc)"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="tour-dots" class="tour-dots" aria-hidden="true"></div>
+</section>
+
+<div id="toast" class="panel" role="status" aria-live="polite"></div>
+
+<div class="map-scrim" aria-hidden="true"></div>
+<div id="stick" class="stick" aria-hidden="true"><i></i></div>
+<section id="map" class="panel map" aria-label="Map">
+  <div class="map-head">
+    <span class="map-here"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="room" aria-live="polite"></span></span>
+    <span class="map-tools">
+      <span class="map-north" title="North is up" aria-hidden="true">N</span>
+      <button id="map-size" type="button" class="icon-btn" aria-label="Larger map" aria-pressed="false" title="Larger map"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </span>
+  </div>
+  <canvas id="minimap" role="img" aria-label="Map of the space showing where you are and which way you look. Click a spot to travel there."></canvas>
+  <div class="map-legend" aria-hidden="true"><span><i class="k-you"></i>You</span><span><i class="k-route"></i>Route</span><span><i class="k-place"></i>Place</span><span><i class="k-floor"></i>Walkable floor</span><span><i class="k-wall"></i>Walls and seats</span><span>Click anywhere on the floor to go there</span></div>
+</section>
+
+<div id="hud" class="panel hud">
+  <span class="when-free"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span>
+  <span class="when-free">Click the view to look around</span>
+  <span class="when-locked"><kbd>Esc</kbd> frees the mouse</span>
+  <span><kbd>/</kbd> search</span>
+  <span><kbd>?</kbd> controls</span>
+</div>
+
+<dialog id="help" class="help" aria-labelledby="help-title">
+  <h2 id="help-title">Getting around</h2>
+  <dl class="keys for-mouse">
+    <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk (up and down arrows too; left and right turn). Hold <kbd>Shift</kbd> to go faster.</dd></div>
+    <div><dt>Mouse</dt><dd>Drag the view to look, or click it to capture the mouse. <kbd>Esc</kbd> frees it.</dd></div>
+    <div><dt><kbd>/</kbd></dt><dd>Search a place, then choose Guide me or Jump there.</dd></div>
+    <div><dt>Map</dt><dd>Click it to travel. <kbd>M</kbd> hides it.</dd></div>
+    <div><dt><kbd>L</kbd></dt><dd>Step-free routes only, for wheels.</dd></div>
+    <div><dt><kbd>P</kbd></dt><dd>Guided tour: start, pause, continue.</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Name what you are looking at.</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Show the walkable floor.</dd></div>
+  </dl>
+  <dl class="keys for-touch">
+    <div><dt>Joystick</dt><dd>Put a thumb anywhere on the left half and drag to walk.</dd></div>
+    <div><dt>Right half</dt><dd>Drag to look around.</dd></div>
+    <div><dt>Search</dt><dd>Pick a place, then Guide me or Jump there.</dd></div>
+    <div><dt>Map</dt><dd>Tap it to travel.</dd></div>
+  </dl>
+  <button id="help-close" type="button" class="btn primary large">Start exploring</button>
+  <div class="help-foot"><div class="wordmark"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/><rect x="11" y="11" width="18" height="18" rx="4.5" fill="#ff7a3d"/></svg><span class="brand-name">Parallax</span><span class="brand-team">Team Claudus</span></div><span>Namma Space, Techfest IIT Bombay 2026</span></div>
+</dialog>
+
+<aside id="tagger" class="panel tagger" hidden aria-labelledby="tag-title">
+  <h2 id="tag-title" class="tag-title">Tag places <span class="small">(edit mode)</span></h2>
+  <p class="small" id="tag-help">Aim at a surface and press <kbd>E</kbd> or click to drop a place. Then name it.</p>
+  <label>Name<input id="tag-name" type="text" placeholder="Study desk…" autocomplete="off"></label>
+  <label>Category<select id="tag-cat"></select></label>
+  <label>Also called<input id="tag-alias" type="text" placeholder="table, workstation…" autocomplete="off"></label>
+  <div class="actions"><button id="tag-save" type="button" class="btn primary">Save place</button><button id="tag-zone" type="button" class="btn">Draw zone on map</button></div>
+  <div class="actions"><button id="tag-export" type="button" class="btn">Download pois.json</button><button id="tag-close" type="button" class="btn">Done</button></div>
+  <ul id="tag-list" class="tag-list"></ul>
+</aside>
+
+<div id="cal" class="panel cal" hidden>
+  <label>Rot X<input id="rx" type="range" min="-180" max="180" step="1"><span></span></label>
+  <label>Rot Y<input id="ry" type="range" min="-180" max="180" step="1"><span></span></label>
+  <label>Rot Z<input id="rz" type="range" min="-180" max="180" step="1"><span></span></label>
+  <label>Scale<input id="sc" type="range" min="0.2" max="6" step="0.05"><span></span></label>
+  <label>Eye Y<input id="ey" type="range" min="-6" max="6" step="0.05"><span></span></label>
+  <label>Speed<input id="sp" type="range" min="0.3" max="4" step="0.05"><span></span></label>
+  <button id="copy" type="button" class="btn">Copy config.json</button>
+  <hr>
+  <div id="measure-out" class="small"></div>
+  <label>Real m<input id="real" type="number" step="0.001" min="0" inputmode="decimal" placeholder="1.000"><span></span></label>
+  <button id="apply-scale" type="button" class="btn">Copy scale factor</button>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/postprocessing/Pass.js": "./vendor/Pass.js",
+  "@sparkjsdev/spark": "./vendor/spark.module.js"
+} }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

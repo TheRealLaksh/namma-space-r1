@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<title>Parallax · AR guide · Team Claudus</title>
+<meta name="description" content="Follow the way on your phone camera, with spoken directions. No app to install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Crect x='6' y='6' width='14' height='14' rx='3.5' fill='none' stroke='%23f5f4f1' stroke-width='2' opacity='.6'/%3E%3Crect x='12' y='12' width='14' height='14' rx='3.5' fill='%23ff7a3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  #video, #over { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #over { pointer-events: none; }
+  .glass { background: rgba(16, 17, 20, .72); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--c-line); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+  .sheet-ar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; max-width: 480px; margin: 0 auto; padding: 18px; }
+  .sheet-ar h1, .sheet-ar h2 { font-size: var(--fs-l); font-weight: 650; }
+  .sheet-ar p { margin-top: var(--s1); color: var(--c-ink-2); }
+  .sheet-ar label { display: block; margin-top: var(--s3); color: var(--c-ink-2); font-size: var(--fs-s); }
+  .sheet-ar select { display: block; width: 100%; min-height: 48px; margin-top: var(--s1); padding: 0 var(--s3); border: 1px solid var(--c-line); border-radius: var(--r-m); background: var(--c-bg); font-size: 16px; }
+  .sheet-ar .btn { flex: 1; min-height: 48px; }
+  .sheet-ar .tick { display: flex; align-items: center; gap: var(--s3); min-height: 40px; margin-top: var(--s2); color: var(--c-ink); font-size: 15px; }
+  .tick input { width: 22px; height: 22px; accent-color: var(--c-accent); }
+  .ticks { display: flex; gap: var(--s4); }
+  .to-row { display: flex; gap: var(--s2); align-items: flex-end; }
+  .to-row label { flex: 1; }
+  #ask { flex: none; width: 48px; min-height: 48px; padding: 0; border-radius: var(--r-m); }
+  #ask .icon { width: 22px; height: 22px; }
+  #ask.listening { background: var(--c-accent); color: var(--c-on-accent); border-color: var(--c-accent); animation: listen 1s ease-in-out infinite; }
+  @keyframes listen { 50% { box-shadow: 0 0 0 8px var(--c-accent-soft); } }
+  .preview { display: flex; align-items: center; gap: var(--s2); min-height: 20px; margin-top: var(--s3); color: var(--c-ink-2); font-size: var(--fs-s); }
+  .preview .icon { width: 16px; height: 16px; color: var(--c-accent); }
+  .preview:empty { display: none; }
+  .aim { position: fixed; left: 50%; top: 40%; z-index: 4; width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 2px solid var(--c-accent); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 0 0 10px rgba(255, 122, 61, .12); }
+  .aim::before, .aim::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--c-accent); transform: translate(-50%, -50%); }
+  .aim::before { width: 14px; height: 2px; } .aim::after { width: 2px; height: 14px; }
+  #problem { left: 12px; right: 12px; top: max(12px, env(safe-area-inset-top)); z-index: 9; padding: var(--s3) var(--s4); }
+
+  /* guiding: one card on top, the camera in between, a small dock at the bottom */
+  #guide { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  #guide > * { pointer-events: auto; }
+  .solid { background: rgba(11, 12, 14, .86); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
+  #move { position: absolute; left: 10px; right: 10px; top: max(10px, env(safe-area-inset-top)); display: grid; grid-template-columns: 40px 1fr; align-items: center; column-gap: 14px; padding: 16px 18px 19px 16px; border-radius: 24px; overflow: hidden; }
+  #next-icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--c-accent); }
+  #next-icon .icon { width: 38px; height: 38px; stroke-width: 22; }
+  #next { display: block; font: 700 24px/1.1 var(--font-display); letter-spacing: -.02em; }
+  #next-detail { display: block; margin-top: 5px; color: var(--c-ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .track { position: absolute; left: 18px; right: 18px; bottom: 9px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+  #bar { height: 100%; border-radius: 3px; background: var(--c-accent); transform-origin: left; transform: scaleX(0); transition: transform .3s var(--ease); }
+  .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dock { position: absolute; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  #minimap { width: 100px; height: 100px; border-radius: 50%; flex: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); cursor: zoom-in; transition: width .25s var(--ease), height .25s var(--ease); }
+  #minimap.big { width: 220px; height: 220px; cursor: zoom-out; }
+  .controls { display: flex; align-items: center; height: 50px; padding: 0 5px; border-radius: 999px; }
+  .controls button { display: grid; place-items: center; min-width: 44px; height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--c-ink); font: 650 14px/1 var(--font); font-variant-numeric: tabular-nums; }
+  .controls button:active { background: rgba(255, 255, 255, .1); }
+  .controls .icon { width: 20px; height: 20px; }
+  .controls #voice[aria-pressed="true"] { color: var(--c-accent); }
+  .controls .sep { width: 1px; height: 20px; margin: 0 2px; background: rgba(255, 255, 255, .12); }
+  #turn { position: fixed; top: 46%; left: 14px; z-index: 4; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(11, 12, 14, .86); color: var(--c-accent); border: 1.5px solid rgba(255, 255, 255, .16); }
+  #turn.right { left: auto; right: 14px; }
+  #turn.right .icon { transform: scaleX(-1); }
+  #turn .icon { width: 30px; height: 30px; stroke-width: 22; }
+
+  /* finding the way: the planner's A* search, replayed */
+  #plan { position: absolute; inset: 0; z-index: 7; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: rgba(11, 12, 14, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); text-align: center; }
+  #plan h2 { font: 700 24px/1.15 var(--font-display); letter-spacing: -.02em; }
+  #plan .eyebrow { color: var(--c-accent); }
+  #search { width: min(78vw, 330px); height: min(78vw, 330px); border-radius: 26px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); }
+  .plan-stats { display: flex; gap: 18px; margin-top: 2px; }
+  .plan-stats div { display: grid; gap: 2px; }
+  .plan-stats b { font: 700 22px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .plan-stats span { color: var(--c-ink-2); font-size: 12px; }
+  .legend { display: flex; gap: 14px; color: var(--c-ink-2); font-size: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+
+  /* small labels on known places passed on the way */
+  #tags { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+  body:not([data-screen="guide"]) #tags { display: none; }
+  .tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(11, 12, 14, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 12px; font-weight: 600; white-space: nowrap; will-change: transform; }
+  .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .tag-far { color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+
+  /* arrived */
+  #done { padding: 20px; }
+  .arrived { display: flex; align-items: center; gap: 12px; }
+  .badge { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--c-accent); color: var(--c-on-accent); }
+  .badge .icon { width: 22px; height: 22px; stroke-width: 26; }
+  #done h2 { margin-top: 2px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  #done .eyebrow { color: var(--c-accent); }
+  #done-side { display: block; margin-top: 14px; font-size: 16px; font-weight: 650; }
+  #done p { margin-top: 2px; }
+  #again { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--c-ink-2); }
+  #again .icon { width: 16px; height: 16px; }
+  #done .actions { display: flex; margin-top: 18px; }
+  #in3d { text-decoration: none; color: var(--c-ink); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-forward" viewBox="0 0 256 256"><path d="M128 216V40M56 112l72-72 72 72"/></symbol>
+  <symbol id="i-turn-left" viewBox="0 0 256 256"><path d="M80 48L32 96l48 48M32 96h128a48 48 0 0 1 48 48v72"/></symbol>
+  <symbol id="i-turn-right" viewBox="0 0 256 256"><path d="M176 48l48 48-48 48M224 96H96a48 48 0 0 0-48 48v72"/></symbol>
+  <symbol id="i-u-turn" viewBox="0 0 256 256"><path d="M80 216V104a56 56 0 0 1 112 0v40M152 112l40 40 40-40"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256"><path d="M128 232s-76-62-76-128a76 76 0 0 1 152 0c0 66-76 128-76 128z"/><circle cx="128" cy="104" r="28"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 256 256"><path d="M80 168H32a8 8 0 0 1-8-8V96a8 8 0 0 1 8-8h48l72-56v192zM192 104a32 32 0 0 1 0 48M216 80a64 64 0 0 1 0 96"/></symbol>
+  <symbol id="i-speaker-off" viewBox="0 0 256 256"><path d="M80 168H32a8 8 0 0 1-8-8V96a8 8 0 0 1 8-8h48l72-56v192zM240 104l-48 48M240 152l-48-48"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path d="M200 56L56 200M200 200L56 56"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path d="M40 136l56 56 120-128"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 256 256"><rect x="88" y="24" width="80" height="136" rx="40"/><path d="M200 120a72 72 0 0 1-144 0M128 192v40"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 256 256"><path d="M128 24l96 52v104l-96 52-96-52V76zM32 76l96 52 96-52M128 128v104"/></symbol>
+  <symbol id="i-target" viewBox="0 0 256 256"><circle cx="128" cy="128" r="80"/><circle cx="128" cy="128" r="24"/><path d="M128 16v32M128 208v32M16 128h32M208 128h32"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 256 256"><circle cx="152" cy="44" r="20"/><path d="M96 112l40-24 32 40 32 8M136 88l-16 64 40 32 16 56M120 152l-32 88"/></symbol>
+</svg>
+<video id="video" playsinline muted></video>
+<div id="tags" aria-hidden="true"></div>
+<div id="problem" class="panel" role="alert" hidden></div>
+<div id="turn" hidden aria-hidden="true"><svg class="icon"><use href="#i-turn-left"/></svg></div>
+
+<section id="setup" class="panel sheet-ar">
+  <div class="wordmark"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/><rect x="11" y="11" width="18" height="18" rx="4.5" fill="#ff7a3d"/></svg><span class="brand-name">Parallax</span><span class="brand-team">Team Claudus</span></div>
+  <h1>Follow the way on your camera</h1>
+  <label>You are at<select id="from"></select></label>
+  <div class="to-row">
+    <label>Take me to<select id="to"></select></label>
+    <button id="ask" type="button" class="btn" aria-label="Say where to go" title="Say where to go" hidden><svg class="icon"><use href="#i-mic"/></svg></button>
+  </div>
+  <div class="preview"><svg class="icon"><use href="#i-walk"/></svg><span id="preview"></span><span id="ask-said"></span></div>
+  <div class="ticks">
+    <label class="tick"><input id="speak" type="checkbox" checked> Speak directions</label>
+    <label class="tick"><input id="level" type="checkbox"> Avoid steps</label>
+  </div>
+  <div class="actions"><button id="start" type="button" class="btn primary large">Open the camera</button></div>
+</section>
+
+<section id="align" hidden>
+  <div class="aim" aria-hidden="true"></div>
+  <div class="panel sheet-ar">
+    <div class="eyebrow">Line up the map</div>
+    <h2>Point the circle at: <span id="align-name"></span></h2>
+    <p>Stand about 2 metres away and hold the phone upright.</p>
+    <div class="actions"><button id="aligned" type="button" class="btn primary large">It is in the circle</button></div>
+  </div>
+</section>
+
+<section id="guide" hidden>
+  <div id="move" class="solid">
+    <span id="next-icon"></span>
+    <div><span id="next"></span><span id="next-detail"></span></div>
+    <b id="left" class="sr"></b>
+    <div class="track"><div id="bar"></div></div>
+  </div>
+  <div id="say" class="sr" aria-live="assertive"><span id="say-text"></span></div>
+  <div id="plan" hidden>
+    <div><div class="eyebrow">Finding the way</div><h2>A* search on the venue map</h2></div>
+    <canvas id="search" aria-hidden="true"></canvas>
+    <div class="plan-stats">
+      <div><b id="plan-cells">0</b><span>cells checked</span></div>
+      <div><b id="plan-share">0%</b><span>of the floor</span></div>
+      <div><b id="plan-len"></b><span>walking distance</span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--c-accent);opacity:.6"></i>checked by A*</span><span><i style="background:#fff;height:3px;width:14px"></i>path found</span></div>
+  </div>
+  <div class="dock">
+    <canvas id="minimap" aria-label="Map of the venue, turned the way you face. Tap to enlarge."></canvas>
+    <div class="controls solid">
+      <button id="nearer" type="button" aria-label="Arrows ahead of me: move them back 1 metre">&minus;1 m</button>
+      <button id="further" type="button" aria-label="Arrows behind me: move them on 1 metre">+1 m</button>
+      <span class="sep"></span>
+      <button id="voice" type="button" aria-pressed="true" aria-label="Mute the voice"></button>
+      <button id="stop" type="button" aria-label="End the guide"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="done" class="panel sheet-ar" hidden>
+  <button id="again" type="button" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+  <div class="arrived">
+    <div class="badge"><svg class="icon"><use href="#i-check"/></svg></div>
+    <div><div class="eyebrow">You have arrived</div><h2 id="done-name"></h2></div>
+  </div>
+  <span id="done-side"></span>
+  <p id="done-text"></p>
+  <div class="actions"><a id="in3d" class="btn" href="./"><svg class="icon"><use href="#i-cube"/></svg>See it in 3D</a></div>
+</section>
+
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module" src="src/ar/ar.js"></script>
+</body>
+</html>

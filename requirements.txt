@@ -1,0 +1,6 @@
+# Python 3.11:  python -m pip install -r requirements.txt
+# Installed separately (see README): FFmpeg, Node.js 22, Brush 0.3.0 and COLMAP 4.2.1.
+pycolmap==4.2.1                    # COLMAP bindings: camera models, pose filtering and repair, CPU pose path
+numpy==2.4.6                       # array maths
+opencv-python-headless==5.0.0.93   # frame sharpness, walkable grid, held-out view scores
+plyfile==1.1.5                     # reading and writing splat .ply files

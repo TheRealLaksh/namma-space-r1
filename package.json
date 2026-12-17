@@ -1,0 +1,15 @@
+{
+  "name": "namma-space",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Namma Space: phone video to a walkable 3D web twin with POI search and obstacle-aware navigation",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/js/*.test.mjs\"",
+    "serve": "python -m http.server 8088 --directory viewer",
+    "e2e": "node test/e2e/viewer.e2e.mjs",
+    "eval:nav": "node scripts/nav_eval.mjs viewer/assets/nav.json viewer/assets/pois.json"
+  },
+  "engines": { "node": ">=22" }
+}

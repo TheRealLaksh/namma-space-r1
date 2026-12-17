@@ -1,0 +1,49 @@
+{
+ "rotation": [
+  153.64852794133657,
+  -40.906819776845204,
+  -19.763193607021623
+ ],
+ "scale": 2.22642,
+ "offset": [
+  3.327429142955866,
+  1.8676724214654046,
+  3.4356409789353384
+ ],
+ "eyeY": 1.506,
+ "start": [
+  -0.812,
+  13.5
+ ],
+ "startYaw": -168.3,
+ "speed": 1.3,
+ "bounds": [
+  -11.364126780819754,
+  9.407530556033553,
+  -11.608244234730012,
+  15.807374455038888
+ ],
+ "cameras": 3639,
+ "assumedPhoneHeightM": 1.4,
+ "tiltCorrectedDeg": 19.67968595939555,
+ "wallsLevelledDeg": null,
+ "floorLevelledDeg": 0.54,
+ "scaleSource": "measured",
+ "scaleFactorApplied": 1.2097821158481212,
+ "floorLevels": {
+  "phone_height_m": 1.53,
+  "phone_height_measured": true,
+  "positions_on_surface_pct": 42.6
+ },
+ "cameraHeightMedianM": 1.506,
+ "fov": 62.0,
+ "startFrame": "frame_01717.jpg",
+ "background": "#c9c0b6",
+ "doors": "assets/doors.json",
+ "splatParts": [
+  "assets/scene_part1.spz",
+  "assets/scene_part2.spz",
+  "assets/scene_part3.spz"
+ ],
+ "splatTotal": 5076545
+}

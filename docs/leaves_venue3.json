@@ -1,0 +1,227 @@
+{
+ "note": "Corners of the leaf that opens, as seen from the hall: top left, top right, bottom right, bottom left. Original frames.",
+ "leaves": [
+  {
+   "name": "Door A leaf",
+   "views": [
+    {
+     "frame": "frame_00000.jpg",
+     "corners": [
+      [
+       517,
+       70
+      ],
+      [
+       748,
+       73
+      ],
+      [
+       740,
+       835
+      ],
+      [
+       510,
+       833
+      ]
+     ]
+    },
+    {
+     "frame": "frame_00397.jpg",
+     "corners": [
+      [
+       577,
+       137
+      ],
+      [
+       749,
+       140
+      ],
+      [
+       741,
+       674
+      ],
+      [
+       575,
+       673
+      ]
+     ]
+    },
+    {
+     "frame": "frame_00393.jpg",
+     "corners": [
+      [
+       499,
+       149
+      ],
+      [
+       665,
+       154
+      ],
+      [
+       657,
+       659
+      ],
+      [
+       498,
+       658
+      ]
+     ]
+    }
+   ],
+   "open": [
+    [
+     "R02",
+     110.5,
+     125
+    ],
+    [
+     "R03",
+     1.5,
+     15
+    ]
+   ]
+  },
+  {
+   "name": "Door B leaf",
+   "views": [
+    {
+     "frame": "frame_02856.jpg",
+     "corners": [
+      [
+       604,
+       27
+      ],
+      [
+       839,
+       38
+      ],
+      [
+       826,
+       799
+      ],
+      [
+       595,
+       799
+      ]
+     ]
+    },
+    {
+     "frame": "frame_00146.jpg",
+     "corners": [
+      [
+       651,
+       110
+      ],
+      [
+       814,
+       111
+      ],
+      [
+       805,
+       641
+      ],
+      [
+       644,
+       641
+      ]
+     ]
+    },
+    {
+     "frame": "frame_02799.jpg",
+     "corners": [
+      [
+       674,
+       162
+      ],
+      [
+       800,
+       164
+      ],
+      [
+       793,
+       570
+      ],
+      [
+       671,
+       569
+      ]
+     ]
+    }
+   ],
+   "open": [
+    [
+     "R02",
+     140,
+     168
+    ],
+    [
+     "R05",
+     908,
+     962
+    ]
+   ]
+  }
+ ],
+ "things": [
+  {
+   "name": "Backpack on the counter",
+   "views": [
+    {
+     "frame": "frame_02080.jpg",
+     "pixel": [
+      539,
+      453
+     ]
+    },
+    {
+     "frame": "frame_02041.jpg",
+     "pixel": [
+      573,
+      295
+     ]
+    },
+    {
+     "frame": "frame_02119.jpg",
+     "pixel": [
+      1175,
+      513
+     ]
+    },
+    {
+     "frame": "frame_01388.jpg",
+     "pixel": [
+      444,
+      414
+     ]
+    },
+    {
+     "frame": "frame_01393.jpg",
+     "pixel": [
+      873,
+      696
+     ]
+    },
+    {
+     "frame": "frame_02203.jpg",
+     "pixel": [
+      599,
+      567
+     ]
+    }
+   ],
+   "radius": 0.24,
+   "hide": [
+    [
+     "R04",
+     0,
+     999
+    ],
+    [
+     "R05",
+     0,
+     704
+    ]
+   ]
+  }
+ ]
+}

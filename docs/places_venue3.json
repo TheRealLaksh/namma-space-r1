@@ -1,0 +1,531 @@
+{
+ "venue": "New SAC, third floor, IIT Bombay: hall, lobby and corridors (team Claudus capture, 16 December 2026)",
+ "note": "Each place was marked on a real video frame; scripts/pois_from_frames.py lifts the pixel to 3D with the solved points around it.",
+ "pois": [
+  {
+   "id": "stage",
+   "name": "Stage",
+   "category": "area",
+   "aliases": [
+    "platform",
+    "podium",
+    "performance",
+    "front"
+   ],
+   "description": "Raised wooden stage at the front of the hall.",
+   "frame": "frame_00582.jpg",
+   "pixel": [
+    790,
+    660
+   ],
+   "radius": 45
+  },
+  {
+   "id": "stage-screen",
+   "name": "Stage screen",
+   "category": "equipment",
+   "aliases": [
+    "display",
+    "projector",
+    "led",
+    "wall"
+   ],
+   "description": "Large dark screen at the back of the stage.",
+   "frame": "frame_00723.jpg",
+   "pixel": [
+    730,
+    680
+   ],
+   "radius": 45,
+   "stand": "frame"
+  },
+  {
+   "id": "stage-steps",
+   "name": "Stage steps",
+   "category": "access",
+   "aliases": [
+    "stairs",
+    "to",
+    "stage",
+    "climb"
+   ],
+   "description": "Wooden steps up to the stage, on the left side.",
+   "frame": "frame_00055.jpg",
+   "pixel": [
+    922,
+    744
+   ],
+   "radius": 45
+  },
+  {
+   "id": "left-aisle",
+   "name": "Left aisle",
+   "category": "area",
+   "aliases": [
+    "steps",
+    "walkway"
+   ],
+   "description": "Stepped aisle on the left as you face the stage, leading to Door A.",
+   "frame": "frame_01040.jpg",
+   "pixel": [
+    480,
+    570
+   ],
+   "radius": 45
+  },
+  {
+   "id": "right-aisle",
+   "name": "Right aisle",
+   "category": "area",
+   "aliases": [
+    "steps",
+    "walkway"
+   ],
+   "description": "Stepped aisle on the right as you face the stage, leading to Door B.",
+   "frame": "frame_02746.jpg",
+   "pixel": [
+    650,
+    590
+   ],
+   "radius": 45
+  },
+  {
+   "id": "door-a",
+   "name": "Door A",
+   "category": "access",
+   "aliases": [
+    "hall",
+    "entrance",
+    "exit",
+    "left",
+    "door",
+    "fire",
+    "exit"
+   ],
+   "description": "Back left hall door, above the steps near the long corridor.",
+   "frame": "frame_00397.jpg",
+   "pixel": [
+    762,
+    385
+   ],
+   "radius": 45
+  },
+  {
+   "id": "door-b",
+   "name": "Door B",
+   "category": "access",
+   "aliases": [
+    "hall",
+    "entrance",
+    "exit",
+    "right",
+    "door",
+    "fire",
+    "exit"
+   ],
+   "description": "Back right hall door, above the steps on the glass side.",
+   "frame": "frame_02856.jpg",
+   "pixel": [
+    861,
+    390
+   ],
+   "radius": 45
+  },
+  {
+   "id": "control-room",
+   "name": "Control room window",
+   "category": "equipment",
+   "aliases": [
+    "sound",
+    "light",
+    "booth",
+    "operator",
+    "av"
+   ],
+   "description": "Window of the sound and light control room in the back wall.",
+   "frame": "frame_02746.jpg",
+   "pixel": [
+    1254,
+    186
+   ],
+   "radius": 45
+  },
+  {
+   "id": "front-exit",
+   "name": "Front fire exit",
+   "category": "safety",
+   "aliases": [
+    "emergency",
+    "exit",
+    "way",
+    "out"
+   ],
+   "description": "Door beside the stage on the left, under a Fire Exit sign.",
+   "frame": "frame_00999.jpg",
+   "pixel": [
+    628,
+    570
+   ],
+   "radius": 45
+  },
+  {
+   "id": "backstage-door",
+   "name": "Backstage door",
+   "category": "access",
+   "aliases": [
+    "green",
+    "room",
+    "side",
+    "door"
+   ],
+   "description": "Door at the left side of the stage, behind the panels.",
+   "frame": "frame_00582.jpg",
+   "pixel": [
+    417,
+    353
+   ],
+   "radius": 45,
+   "stand": "frame"
+  },
+  {
+   "id": "extinguisher-right",
+   "name": "Fire extinguisher, right aisle",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Powder extinguisher by the right aisle wall.",
+   "frame": "frame_02746.jpg",
+   "pixel": [
+    382,
+    600
+   ],
+   "radius": 45
+  },
+  {
+   "id": "extinguisher-left",
+   "name": "Fire extinguisher, left aisle",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Powder extinguisher by the left aisle wall.",
+   "frame": "frame_01040.jpg",
+   "pixel": [
+    743,
+    499
+   ],
+   "radius": 45
+  },
+  {
+   "id": "extinguisher-stage",
+   "name": "Fire extinguisher, stage",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Powder extinguisher standing on the stage floor, behind the side panels.",
+   "frame": "frame_00655.jpg",
+   "pixel": [
+    558,
+    650
+   ],
+   "radius": 45
+  },
+  {
+   "id": "counter",
+   "name": "Lobby counter",
+   "category": "furniture",
+   "aliases": [
+    "reception",
+    "help",
+    "desk",
+    "information",
+    "blue"
+   ],
+   "description": "Curved blue counter in the middle of the lobby.",
+   "frame": "frame_02080.jpg",
+   "pixel": [
+    716,
+    643
+   ],
+   "radius": 45
+  },
+  {
+   "id": "lifts",
+   "name": "Lifts",
+   "category": "access",
+   "aliases": [
+    "elevator",
+    "elevators",
+    "lift"
+   ],
+   "description": "Two lifts on the third floor lobby.",
+   "frame": "frame_01717.jpg",
+   "pixel": [
+    440,
+    536
+   ],
+   "radius": 45
+  },
+  {
+   "id": "evacuation-plan",
+   "name": "Evacuation plan, lifts",
+   "category": "safety",
+   "aliases": [
+    "map",
+    "floor",
+    "plan",
+    "emergency"
+   ],
+   "description": "Third floor emergency evacuation plan beside the lifts.",
+   "frame": "frame_01610.jpg",
+   "pixel": [
+    957,
+    301
+   ],
+   "radius": 45
+  },
+  {
+   "id": "gents",
+   "name": "Gents toilet",
+   "category": "amenity",
+   "aliases": [
+    "men",
+    "washroom",
+    "restroom",
+    "bathroom",
+    "loo"
+   ],
+   "description": "Gents toilet in the passage beside the lifts.",
+   "frame": "frame_01610.jpg",
+   "pixel": [
+    1530,
+    170
+   ],
+   "radius": 45
+  },
+  {
+   "id": "accessible-toilet",
+   "name": "Accessible toilet",
+   "category": "amenity",
+   "aliases": [
+    "wheelchair",
+    "disabled",
+    "washroom",
+    "restroom",
+    "bathroom"
+   ],
+   "description": "Wheelchair accessible toilet, between the gents and ladies.",
+   "frame": "frame_01536.jpg",
+   "pixel": [
+    734,
+    292
+   ],
+   "radius": 45
+  },
+  {
+   "id": "ladies",
+   "name": "Ladies toilet",
+   "category": "amenity",
+   "aliases": [
+    "women",
+    "washroom",
+    "restroom",
+    "bathroom",
+    "loo"
+   ],
+   "description": "Ladies toilet in the passage beside the lifts.",
+   "frame": "frame_01536.jpg",
+   "pixel": [
+    1461,
+    223
+   ],
+   "radius": 45
+  },
+  {
+   "id": "extinguisher-toilets",
+   "name": "Fire extinguisher, toilets",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Extinguisher on the toilets passage wall.",
+   "frame": "frame_01536.jpg",
+   "pixel": [
+    473,
+    518
+   ],
+   "radius": 45
+  },
+  {
+   "id": "fire-stairs",
+   "name": "Fire stairs",
+   "category": "safety",
+   "aliases": [
+    "staircase",
+    "emergency",
+    "exit",
+    "stairs",
+    "way",
+    "down"
+   ],
+   "description": "White push-bar door to the staircase, beside the lifts.",
+   "frame": "frame_01728.jpg",
+   "pixel": [
+    1139,
+    343
+   ],
+   "radius": 45
+  },
+  {
+   "id": "hose-cabinet",
+   "name": "Fire hose cabinet, lobby",
+   "category": "safety",
+   "aliases": [
+    "hose",
+    "reel",
+    "fire",
+    "box"
+   ],
+   "description": "Red fire hose cabinet near the fire stairs.",
+   "frame": "frame_01728.jpg",
+   "pixel": [
+    496,
+    256
+   ],
+   "radius": 45
+  },
+  {
+   "id": "bins",
+   "name": "Waste bins",
+   "category": "amenity",
+   "aliases": [
+    "dustbin",
+    "trash",
+    "garbage",
+    "recycle"
+   ],
+   "description": "Dry, wet and recycling bins by the white wall.",
+   "frame": "frame_01938.jpg",
+   "pixel": [
+    734,
+    743
+   ],
+   "radius": 45
+  },
+  {
+   "id": "glass-side",
+   "name": "Glass side",
+   "category": "area",
+   "aliases": [
+    "window",
+    "view",
+    "balcony",
+    "railing"
+   ],
+   "description": "Railing and tall windows looking over the trees.",
+   "frame": "frame_02455.jpg",
+   "pixel": [
+    1106,
+    465
+   ],
+   "radius": 45
+  },
+  {
+   "id": "electrical-shaft",
+   "name": "Electrical shaft",
+   "category": "equipment",
+   "aliases": [
+    "power",
+    "cupboard"
+   ],
+   "description": "Electrical shaft at the end of the toilets passage.",
+   "frame": "frame_01516.jpg",
+   "pixel": [
+    1060,
+    150
+   ],
+   "radius": 45
+  },
+  {
+   "id": "extinguisher-corridor",
+   "name": "Fire extinguisher, corridor",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Extinguisher where the long corridor begins.",
+   "frame": "frame_01217.jpg",
+   "pixel": [
+    757,
+    379
+   ],
+   "radius": 45
+  },
+  {
+   "id": "evacuation-plan-corridor",
+   "name": "Evacuation plan, corridor",
+   "category": "safety",
+   "aliases": [
+    "map",
+    "floor",
+    "plan",
+    "emergency"
+   ],
+   "description": "Evacuation plan on the long corridor wall.",
+   "frame": "frame_01270.jpg",
+   "pixel": [
+    1476,
+    240
+   ],
+   "radius": 45
+  },
+  {
+   "id": "hose-cabinet-corridor",
+   "name": "Fire hose cabinet, corridor",
+   "category": "safety",
+   "aliases": [
+    "hose",
+    "reel",
+    "fire",
+    "box"
+   ],
+   "description": "Red fire hose cabinet at the far end of the long corridor.",
+   "frame": "frame_01276.jpg",
+   "pixel": [
+    951,
+    400
+   ],
+   "radius": 45
+  },
+  {
+   "id": "fire-stairs-corridor",
+   "name": "Fire stairs, corridor",
+   "category": "safety",
+   "aliases": [
+    "staircase",
+    "emergency",
+    "exit",
+    "stairs"
+   ],
+   "description": "Push-bar staircase door at the far end of the long corridor.",
+   "frame": "frame_01276.jpg",
+   "pixel": [
+    80,
+    610
+   ],
+   "radius": 110
+  }
+ ]
+}

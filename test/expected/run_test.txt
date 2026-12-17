@@ -1,0 +1,3 @@
+python test/run_test.py   (COLMAP on the CPU, sample frames of 29 November 2026)
+PASS: 36/36 frames registered, 11321 points, reprojection error 0.48px
+Point counts and errors vary slightly between runs and machines; the test passes at 80% registered and under 1 px.

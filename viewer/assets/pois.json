@@ -1,0 +1,1175 @@
+{
+ "version": 1,
+ "venue": "New SAC, third floor, IIT Bombay: hall, lobby and corridors (team Claudus capture, 16 December 2026)",
+ "zones": [
+  {
+   "id": "hall",
+   "name": "Hall",
+   "color": "#e0a458",
+   "aliases": [
+    "auditorium",
+    "theatre",
+    "seminar hall"
+   ],
+   "polygon": [
+    [
+     -1.37,
+     3.652
+    ],
+    [
+     8.711,
+     3.218
+    ],
+    [
+     8.301,
+     -6.316
+    ],
+    [
+     -1.78,
+     -5.882
+    ]
+   ]
+  },
+  {
+   "id": "stage-area",
+   "name": "Stage area",
+   "color": "#c98bdb",
+   "aliases": [
+    "backstage"
+   ],
+   "polygon": [
+    [
+     -2.109,
+     -5.868
+    ],
+    [
+     8.301,
+     -6.316
+    ],
+    [
+     8.0,
+     -13.329
+    ],
+    [
+     -2.411,
+     -12.881
+    ]
+   ]
+  },
+  {
+   "id": "steps-a",
+   "name": "Steps to Door A",
+   "color": "#7abc7b",
+   "aliases": [
+    "stairs to hall"
+   ],
+   "polygon": [
+    [
+     -0.834,
+     8.459
+    ],
+    [
+     1.796,
+     8.346
+    ],
+    [
+     1.588,
+     3.524
+    ],
+    [
+     -1.042,
+     3.638
+    ]
+   ]
+  },
+  {
+   "id": "steps-b",
+   "name": "Steps to Door B",
+   "color": "#7abc7b",
+   "aliases": [
+    "stairs to hall"
+   ],
+   "polygon": [
+    [
+     6.069,
+     8.162
+    ],
+    [
+     8.919,
+     8.04
+    ],
+    [
+     8.711,
+     3.218
+    ],
+    [
+     5.862,
+     3.341
+    ]
+   ]
+  },
+  {
+   "id": "lobby",
+   "name": "Lobby",
+   "color": "#6ea8fe",
+   "aliases": [
+    "foyer",
+    "waiting area"
+   ],
+   "polygon": [
+    [
+     -2.597,
+     18.525
+    ],
+    [
+     9.895,
+     17.988
+    ],
+    [
+     9.467,
+     8.016
+    ],
+    [
+     -3.026,
+     8.553
+    ]
+   ]
+  },
+  {
+   "id": "toilets",
+   "name": "Toilets passage",
+   "color": "#5cc4c0",
+   "aliases": [
+    "washrooms",
+    "restrooms"
+   ],
+   "polygon": [
+    [
+     -11.01,
+     16.911
+    ],
+    [
+     -2.682,
+     16.553
+    ],
+    [
+     -2.851,
+     12.608
+    ],
+    [
+     -11.18,
+     12.966
+    ]
+   ]
+  },
+  {
+   "id": "corridor",
+   "name": "Long corridor",
+   "color": "#f08c7c",
+   "aliases": [
+    "hallway",
+    "passage"
+   ],
+   "polygon": [
+    [
+     -3.902,
+     8.591
+    ],
+    [
+     -1.218,
+     8.476
+    ],
+    [
+     -2.071,
+     -11.359
+    ],
+    [
+     -4.756,
+     -11.243
+    ]
+   ]
+  }
+ ],
+ "pois": [
+  {
+   "id": "stage",
+   "name": "Stage",
+   "category": "area",
+   "aliases": [
+    "platform",
+    "podium",
+    "performance",
+    "front"
+   ],
+   "description": "Raised wooden stage at the front of the hall.",
+   "position": [
+    2.931,
+    0.616,
+    -9.636
+   ],
+   "seenFrom": [
+    6.579,
+    -7.467
+   ],
+   "standAt": [
+    3.217,
+    -7.584
+   ],
+   "view": [
+    3.463,
+    1.773,
+    0.521
+   ]
+  },
+  {
+   "id": "stage-screen",
+   "name": "Stage screen",
+   "category": "equipment",
+   "aliases": [
+    "display",
+    "projector",
+    "led",
+    "wall"
+   ],
+   "description": "Large dark screen at the back of the stage.",
+   "position": [
+    3.129,
+    1.108,
+    -11.819
+   ],
+   "seenFrom": [
+    3.278,
+    -7.46
+   ],
+   "standAt": [
+    3.278,
+    -7.46
+   ]
+  },
+  {
+   "id": "stage-steps",
+   "name": "Stage steps",
+   "category": "access",
+   "aliases": [
+    "stairs",
+    "to",
+    "stage",
+    "climb"
+   ],
+   "description": "Wooden steps up to the stage, on the left side.",
+   "position": [
+    -0.115,
+    0.452,
+    -6.927
+   ],
+   "seenFrom": [
+    -0.603,
+    -3.987
+   ],
+   "standAt": [
+    -0.538,
+    -4.798
+   ]
+  },
+  {
+   "id": "left-aisle",
+   "name": "Left aisle",
+   "category": "area",
+   "aliases": [
+    "steps",
+    "walkway"
+   ],
+   "description": "Stepped aisle on the left as you face the stage, leading to Door A.",
+   "position": [
+    -0.186,
+    0.438,
+    -1.526
+   ],
+   "seenFrom": [
+    -0.399,
+    -6.229
+   ],
+   "standAt": [
+    -0.464,
+    -4.852
+   ]
+  },
+  {
+   "id": "right-aisle",
+   "name": "Right aisle",
+   "category": "area",
+   "aliases": [
+    "steps",
+    "walkway"
+   ],
+   "description": "Stepped aisle on the right as you face the stage, leading to Door B.",
+   "position": [
+    7.484,
+    0.611,
+    -1.747
+   ],
+   "seenFrom": [
+    7.041,
+    -5.743
+   ],
+   "standAt": [
+    7.206,
+    -4.804
+   ]
+  },
+  {
+   "id": "door-a",
+   "name": "Door A",
+   "category": "access",
+   "aliases": [
+    "hall",
+    "entrance",
+    "exit",
+    "left",
+    "door",
+    "fire",
+    "exit"
+   ],
+   "description": "Back left hall door, above the steps near the long corridor.",
+   "position": [
+    0.059,
+    2.238,
+    3.7
+   ],
+   "seenFrom": [
+    -0.156,
+    -1.499
+   ],
+   "standAt": [
+    0.048,
+    1.464
+   ]
+  },
+  {
+   "id": "door-b",
+   "name": "Door B",
+   "category": "access",
+   "aliases": [
+    "hall",
+    "entrance",
+    "exit",
+    "right",
+    "door",
+    "fire",
+    "exit"
+   ],
+   "description": "Back right hall door, above the steps on the glass side.",
+   "position": [
+    7.127,
+    2.228,
+    3.396
+   ],
+   "seenFrom": [
+    7.47,
+    -0.224
+   ],
+   "standAt": [
+    7.517,
+    1.19
+   ]
+  },
+  {
+   "id": "control-room",
+   "name": "Control room window",
+   "category": "equipment",
+   "aliases": [
+    "sound",
+    "light",
+    "booth",
+    "operator",
+    "av"
+   ],
+   "description": "Window of the sound and light control room in the back wall.",
+   "position": [
+    3.777,
+    2.373,
+    3.409
+   ],
+   "seenFrom": [
+    7.041,
+    -5.743
+   ],
+   "standAt": [
+    6.339,
+    2.542
+   ]
+  },
+  {
+   "id": "front-exit",
+   "name": "Front fire exit",
+   "category": "safety",
+   "aliases": [
+    "emergency",
+    "exit",
+    "way",
+    "out"
+   ],
+   "description": "Door beside the stage on the left, under a Fire Exit sign.",
+   "position": [
+    -1.665,
+    1.06,
+    -5.412
+   ],
+   "seenFrom": [
+    0.597,
+    -5.768
+   ],
+   "standAt": [
+    0.597,
+    -5.768
+   ]
+  },
+  {
+   "id": "backstage-door",
+   "name": "Backstage door",
+   "category": "access",
+   "aliases": [
+    "green",
+    "room",
+    "side",
+    "door"
+   ],
+   "description": "Door at the left side of the stage, behind the panels.",
+   "position": [
+    -1.642,
+    1.247,
+    -9.508
+   ],
+   "seenFrom": [
+    6.579,
+    -7.467
+   ],
+   "standAt": [
+    6.579,
+    -7.467
+   ]
+  },
+  {
+   "id": "extinguisher-right",
+   "name": "Fire extinguisher, right aisle",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Powder extinguisher by the right aisle wall.",
+   "position": [
+    8.062,
+    0.782,
+    -2.615
+   ],
+   "seenFrom": [
+    7.041,
+    -5.743
+   ],
+   "standAt": [
+    7.087,
+    -5.142
+   ]
+  },
+  {
+   "id": "extinguisher-left",
+   "name": "Fire extinguisher, left aisle",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Powder extinguisher by the left aisle wall.",
+   "position": [
+    -1.157,
+    0.682,
+    -1.709
+   ],
+   "seenFrom": [
+    -0.399,
+    -6.229
+   ],
+   "standAt": [
+    -0.464,
+    -4.852
+   ]
+  },
+  {
+   "id": "extinguisher-stage",
+   "name": "Fire extinguisher, stage",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Powder extinguisher standing on the stage floor, behind the side panels.",
+   "position": [
+    5.959,
+    1.183,
+    -12.153
+   ],
+   "seenFrom": [
+    2.944,
+    -10.529
+   ]
+  },
+  {
+   "id": "counter",
+   "name": "Lobby counter",
+   "category": "furniture",
+   "aliases": [
+    "reception",
+    "help",
+    "desk",
+    "information",
+    "blue"
+   ],
+   "description": "Curved blue counter in the middle of the lobby.",
+   "position": [
+    3.85,
+    0.435,
+    9.608
+   ],
+   "seenFrom": [
+    3.954,
+    14.018
+   ],
+   "standAt": [
+    3.31,
+    11.848
+   ]
+  },
+  {
+   "id": "lifts",
+   "name": "Lifts",
+   "category": "access",
+   "aliases": [
+    "elevator",
+    "elevators",
+    "lift"
+   ],
+   "description": "Two lifts on the third floor lobby.",
+   "position": [
+    0.894,
+    0.795,
+    16.802
+   ],
+   "seenFrom": [
+    -0.812,
+    13.5
+   ],
+   "standAt": [
+    0.401,
+    14.264
+   ]
+  },
+  {
+   "id": "evacuation-plan",
+   "name": "Evacuation plan, lifts",
+   "category": "safety",
+   "aliases": [
+    "map",
+    "floor",
+    "plan",
+    "emergency"
+   ],
+   "description": "Third floor emergency evacuation plan beside the lifts.",
+   "position": [
+    -1.916,
+    1.578,
+    15.222
+   ],
+   "seenFrom": [
+    -5.896,
+    14.509
+   ],
+   "standAt": [
+    -3.775,
+    14.26
+   ]
+  },
+  {
+   "id": "gents",
+   "name": "Gents toilet",
+   "category": "amenity",
+   "aliases": [
+    "men",
+    "washroom",
+    "restroom",
+    "bathroom",
+    "loo"
+   ],
+   "description": "Gents toilet in the passage beside the lifts.",
+   "position": [
+    -4.451,
+    1.573,
+    15.435
+   ],
+   "seenFrom": [
+    -5.896,
+    14.509
+   ],
+   "standAt": [
+    -6.242,
+    14.131
+   ]
+  },
+  {
+   "id": "accessible-toilet",
+   "name": "Accessible toilet",
+   "category": "amenity",
+   "aliases": [
+    "wheelchair",
+    "disabled",
+    "washroom",
+    "restroom",
+    "bathroom"
+   ],
+   "description": "Wheelchair accessible toilet, between the gents and ladies.",
+   "position": [
+    -6.294,
+    1.56,
+    15.404
+   ],
+   "seenFrom": [
+    -8.333,
+    14.182
+   ],
+   "standAt": [
+    -8.021,
+    14.216
+   ]
+  },
+  {
+   "id": "ladies",
+   "name": "Ladies toilet",
+   "category": "amenity",
+   "aliases": [
+    "women",
+    "washroom",
+    "restroom",
+    "bathroom",
+    "loo"
+   ],
+   "description": "Ladies toilet in the passage beside the lifts.",
+   "position": [
+    -7.562,
+    1.573,
+    15.576
+   ],
+   "seenFrom": [
+    -8.333,
+    14.182
+   ]
+  },
+  {
+   "id": "extinguisher-toilets",
+   "name": "Fire extinguisher, toilets",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Extinguisher on the toilets passage wall.",
+   "position": [
+    -5.415,
+    1.069,
+    15.207
+   ],
+   "seenFrom": [
+    -8.333,
+    14.182
+   ],
+   "standAt": [
+    -7.307,
+    14.185
+   ]
+  },
+  {
+   "id": "fire-stairs",
+   "name": "Fire stairs",
+   "category": "safety",
+   "aliases": [
+    "staircase",
+    "emergency",
+    "exit",
+    "stairs",
+    "way",
+    "down"
+   ],
+   "description": "White push-bar door to the staircase, beside the lifts.",
+   "position": [
+    3.374,
+    1.013,
+    15.321
+   ],
+   "seenFrom": [
+    4.629,
+    10.694
+   ],
+   "standAt": [
+    1.278,
+    14.138
+   ]
+  },
+  {
+   "id": "hose-cabinet",
+   "name": "Fire hose cabinet, lobby",
+   "category": "safety",
+   "aliases": [
+    "hose",
+    "reel",
+    "fire",
+    "box"
+   ],
+   "description": "Red fire hose cabinet near the fire stairs.",
+   "position": [
+    5.594,
+    1.332,
+    14.843
+   ],
+   "seenFrom": [
+    4.629,
+    10.694
+   ],
+   "standAt": [
+    4.713,
+    13.62
+   ]
+  },
+  {
+   "id": "bins",
+   "name": "Waste bins",
+   "category": "amenity",
+   "aliases": [
+    "dustbin",
+    "trash",
+    "garbage",
+    "recycle"
+   ],
+   "description": "Dry, wet and recycling bins by the white wall.",
+   "position": [
+    -2.589,
+    0.669,
+    12.719
+   ],
+   "seenFrom": [
+    -0.009,
+    14.045
+   ],
+   "standAt": [
+    -1.145,
+    13.547
+   ]
+  },
+  {
+   "id": "glass-side",
+   "name": "Glass side",
+   "category": "area",
+   "aliases": [
+    "window",
+    "view",
+    "balcony",
+    "railing"
+   ],
+   "description": "Railing and tall windows looking over the trees.",
+   "position": [
+    8.864,
+    1.034,
+    7.817
+   ],
+   "seenFrom": [
+    7.073,
+    11.429
+   ],
+   "standAt": [
+    7.672,
+    9.352
+   ]
+  },
+  {
+   "id": "electrical-shaft",
+   "name": "Electrical shaft",
+   "category": "equipment",
+   "aliases": [
+    "power",
+    "cupboard"
+   ],
+   "description": "Electrical shaft at the end of the toilets passage.",
+   "position": [
+    0.471,
+    3.637,
+    8.581
+   ],
+   "seenFrom": [
+    -10.191,
+    14.555
+   ],
+   "standAt": [
+    3.681,
+    7.812
+   ]
+  },
+  {
+   "id": "extinguisher-corridor",
+   "name": "Fire extinguisher, corridor",
+   "category": "safety",
+   "aliases": [
+    "fire",
+    "safety",
+    "cylinder"
+   ],
+   "description": "Extinguisher where the long corridor begins.",
+   "position": [
+    -3.175,
+    1.182,
+    7.94
+   ],
+   "seenFrom": [
+    -1.234,
+    8.803
+   ],
+   "standAt": [
+    -1.234,
+    8.803
+   ]
+  },
+  {
+   "id": "evacuation-plan-corridor",
+   "name": "Evacuation plan, corridor",
+   "category": "safety",
+   "aliases": [
+    "map",
+    "floor",
+    "plan",
+    "emergency"
+   ],
+   "description": "Evacuation plan on the long corridor wall.",
+   "position": [
+    -1.753,
+    1.813,
+    -3.169
+   ],
+   "seenFrom": [
+    -2.829,
+    -1.516
+   ],
+   "standAt": [
+    -2.751,
+    -0.947
+   ]
+  },
+  {
+   "id": "hose-cabinet-corridor",
+   "name": "Fire hose cabinet, corridor",
+   "category": "safety",
+   "aliases": [
+    "hose",
+    "reel",
+    "fire",
+    "box"
+   ],
+   "description": "Red fire hose cabinet at the far end of the long corridor.",
+   "position": [
+    -2.082,
+    1.618,
+    -10.383
+   ],
+   "seenFrom": [
+    -3.099,
+    -6.576
+   ],
+   "standAt": [
+    -3.333,
+    -8.912
+   ]
+  },
+  {
+   "id": "fire-stairs-corridor",
+   "name": "Fire stairs, corridor",
+   "category": "safety",
+   "aliases": [
+    "staircase",
+    "emergency",
+    "exit",
+    "stairs"
+   ],
+   "description": "Push-bar staircase door at the far end of the long corridor.",
+   "position": [
+    -4.148,
+    1.248,
+    -9.212
+   ],
+   "seenFrom": [
+    -3.099,
+    -6.576
+   ]
+  },
+  {
+   "id": "row-1",
+   "name": "Row 1",
+   "category": "seating",
+   "aliases": [
+    "seat row 1",
+    "first row",
+    "seating",
+    "front row"
+   ],
+   "description": "Seat row 1 of 9, front row, nearest the stage.",
+   "position": [
+    1.836,
+    1.084,
+    -4.364
+   ],
+   "standAt": [
+    -0.331,
+    -5.372
+   ],
+   "seenFrom": [
+    -0.331,
+    -5.372
+   ]
+  },
+  {
+   "id": "row-2",
+   "name": "Row 2",
+   "category": "seating",
+   "aliases": [
+    "seat row 2",
+    "second row",
+    "seating"
+   ],
+   "description": "Seat row 2 of 9, 1 rows behind the front.",
+   "position": [
+    1.879,
+    1.137,
+    -3.375
+   ],
+   "standAt": [
+    -0.306,
+    -4.782
+   ],
+   "seenFrom": [
+    -0.306,
+    -4.782
+   ]
+  },
+  {
+   "id": "row-3",
+   "name": "Row 3",
+   "category": "seating",
+   "aliases": [
+    "seat row 3",
+    "third row",
+    "seating"
+   ],
+   "description": "Seat row 3 of 9, 2 rows behind the front.",
+   "position": [
+    1.922,
+    1.294,
+    -2.386
+   ],
+   "standAt": [
+    -0.263,
+    -3.793
+   ],
+   "seenFrom": [
+    -0.263,
+    -3.793
+   ]
+  },
+  {
+   "id": "row-4",
+   "name": "Row 4",
+   "category": "seating",
+   "aliases": [
+    "seat row 4",
+    "fourth row",
+    "seating"
+   ],
+   "description": "Seat row 4 of 9, 3 rows behind the front.",
+   "position": [
+    1.964,
+    1.4,
+    -1.397
+   ],
+   "standAt": [
+    -0.221,
+    -2.804
+   ],
+   "seenFrom": [
+    -0.221,
+    -2.804
+   ]
+  },
+  {
+   "id": "row-5",
+   "name": "Row 5",
+   "category": "seating",
+   "aliases": [
+    "seat row 5",
+    "fifth row",
+    "seating"
+   ],
+   "description": "Seat row 5 of 9, 4 rows behind the front.",
+   "position": [
+    2.007,
+    1.515,
+    -0.407
+   ],
+   "standAt": [
+    -0.178,
+    -1.815
+   ],
+   "seenFrom": [
+    -0.178,
+    -1.815
+   ]
+  },
+  {
+   "id": "row-6",
+   "name": "Row 6",
+   "category": "seating",
+   "aliases": [
+    "seat row 6",
+    "sixth row",
+    "seating"
+   ],
+   "description": "Seat row 6 of 9, 5 rows behind the front.",
+   "position": [
+    2.049,
+    1.656,
+    0.582
+   ],
+   "standAt": [
+    -0.136,
+    -0.826
+   ],
+   "seenFrom": [
+    -0.136,
+    -0.826
+   ]
+  },
+  {
+   "id": "row-7",
+   "name": "Row 7",
+   "category": "seating",
+   "aliases": [
+    "seat row 7",
+    "seventh row",
+    "seating"
+   ],
+   "description": "Seat row 7 of 9, 6 rows behind the front.",
+   "position": [
+    2.092,
+    1.721,
+    1.571
+   ],
+   "standAt": [
+    -0.093,
+    0.163
+   ],
+   "seenFrom": [
+    -0.093,
+    0.163
+   ]
+  },
+  {
+   "id": "row-8",
+   "name": "Row 8",
+   "category": "seating",
+   "aliases": [
+    "seat row 8",
+    "eighth row",
+    "seating"
+   ],
+   "description": "Seat row 8 of 9, 7 rows behind the front.",
+   "position": [
+    2.134,
+    1.865,
+    2.56
+   ],
+   "standAt": [
+    -0.051,
+    1.152
+   ],
+   "seenFrom": [
+    -0.051,
+    1.152
+   ]
+  },
+  {
+   "id": "row-9",
+   "name": "Row 9",
+   "category": "seating",
+   "aliases": [
+    "seat row 9",
+    "ninth row",
+    "seating",
+    "last row",
+    "back row"
+   ],
+   "description": "Seat row 9 of 9, back row, against the wall.",
+   "position": [
+    2.167,
+    1.856,
+    3.309
+   ],
+   "standAt": [
+    -0.018,
+    1.902
+   ],
+   "seenFrom": [
+    -0.018,
+    1.902
+   ]
+  }
+ ],
+ "tour": [
+  {
+   "id": "lifts",
+   "caption": "You step out of the lift on the third floor. Everything you see was rebuilt from phone video, with no 3D modelling by hand.",
+   "hold": 8
+  },
+  {
+   "id": "accessible-toilet",
+   "caption": "Signs stay readable, so the places people ask for most can be found by name.",
+   "hold": 7
+  },
+  {
+   "id": "counter",
+   "caption": "The lobby counter. White walls and glass are the hardest surfaces for this method.",
+   "hold": 7
+  },
+  {
+   "id": "door-b",
+   "caption": "Up the steps and into the hall. The map knows the height of every floor, so routes can climb.",
+   "hold": 7
+  },
+  {
+   "id": "right-aisle",
+   "caption": "The stepped aisle. The seats are marked as obstacles, so the route keeps to the steps.",
+   "hold": 7
+  },
+  {
+   "id": "stage",
+   "caption": "On the stage, looking back at the whole hall. The route found the steps up by itself.",
+   "hold": 11
+  },
+  {
+   "id": "door-a",
+   "caption": "Back up the other aisle to Door A. Two doors look the same, but the map tells them apart.",
+   "hold": 7
+  },
+  {
+   "id": "fire-stairs",
+   "caption": "And the way out: the fire stairs, beside the lifts where we began.",
+   "hold": 8
+  }
+ ]
+}
